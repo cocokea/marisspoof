@@ -11,6 +11,7 @@ import java.security.MessageDigest;
 import java.lang.reflect.Method;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.HashMap;
 import java.util.List;
@@ -28,10 +29,11 @@ import me.maris.marisspoof.engine.RawProbeResponse;
 final class RemoteEngineClient {
     private static final String ENGINE_ENDPOINT = "/api/protected/probe-engine";
     private static final int GCM_TAG_BITS = 128;
-    private static final String DEFAULT_SIGNATURE_SECRET = "marisspoof-protected-engine";
+    private static final String DEFAULT_SIGNATURE_SECRET = "c1ebcqcb17cr12cev1ytce81tv18ec198c1tecv91c1sjqdqkdqkdqjd";
     private final MarisSpoofPlugin plugin;
     private final HttpClient httpClient;
     private final ProtectedEngineCache cache;
+    private volatile String lastFailureReason = "unknown";
 
     RemoteEngineClient(MarisSpoofPlugin plugin, HttpClient httpClient) {
         this.plugin = plugin;
@@ -45,18 +47,25 @@ final class RemoteEngineClient {
             payload = fetchPayload(baseUrl, licenseKey, ipAddress);
             if (payload != null) {
                 this.cache.write(payload);
+                this.lastFailureReason = "none";
             }
-        } catch (Throwable ignored) {
+        } catch (Throwable throwable) {
+            this.lastFailureReason = "fetch_failed:" + throwable.getClass().getSimpleName();
         }
         if (payload == null) {
             payload = this.cache.read();
+            if (payload != null) {
+                this.lastFailureReason = "using_cache";
+            }
         }
         if (payload == null || payload.className().isBlank() || payload.nonce().isBlank() || payload.payload().isBlank() || payload.signature().isBlank()) {
+            this.lastFailureReason = "payload_missing";
             return null;
         }
         try {
             String expected = ProtectedEngineCache.computeSignature(payload.className(), payload.nonce(), payload.payload(), licenseKey, resolveSignatureSecret());
             if (!MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8), payload.signature().getBytes(StandardCharsets.UTF_8))) {
+                this.lastFailureReason = "signature_mismatch";
                 return null;
             }
             byte[] classBytes = decryptPayload(licenseKey, payload.nonce(), payload.payload());
@@ -64,9 +73,11 @@ final class RemoteEngineClient {
             Class<?> loaded = classLoader.define(payload.className(), classBytes);
             Object instance = loaded.getDeclaredConstructor().newInstance();
             if (instance instanceof ProbeAnalyzer analyzer) {
+                this.lastFailureReason = "none";
                 return analyzer;
             }
             Method fallback = loaded.getMethod("analyzeMap", Map.class);
+            this.lastFailureReason = "none";
             return response -> {
                 try {
                     @SuppressWarnings("unchecked")
@@ -76,7 +87,8 @@ final class RemoteEngineClient {
                     return new AnalysisResult(List.of(), DetectionType.NONE);
                 }
             };
-        } catch (Throwable ignored) {
+        } catch (Throwable throwable) {
+            this.lastFailureReason = "load_failed:" + throwable.getClass().getSimpleName();
             return null;
         }
     }
@@ -93,6 +105,7 @@ final class RemoteEngineClient {
                 .build();
         HttpResponse<String> response = this.httpClient.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
         if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            this.lastFailureReason = "http_" + response.statusCode();
             return null;
         }
         String body = response.body();
@@ -101,6 +114,7 @@ final class RemoteEngineClient {
         String payload = extractJsonString(body, "payload");
         String signature = extractJsonString(body, "signature");
         if (className == null || nonce == null || payload == null || signature == null) {
+            this.lastFailureReason = "json_parse_failed";
             return null;
         }
         return new RemoteClassPayload(className, nonce, payload, signature);
@@ -169,7 +183,7 @@ final class RemoteEngineClient {
 
     private Map<String, Object> toPayloadMap(RawProbeResponse response) {
         Map<String, Object> payload = new HashMap<>();
-        payload.put("lines", List.of(response.lines()));
+        payload.put("lines", Arrays.asList(response.lines()));
         payload.put("baseline", response.baseline());
         payload.put("token", response.token());
         payload.put("rawBrand", response.rawBrand());
@@ -210,5 +224,9 @@ final class RemoteEngineClient {
             type = DetectionType.NONE;
         }
         return new AnalysisResult(List.copyOf(labels), type);
+    }
+
+    String lastFailureReason() {
+        return this.lastFailureReason;
     }
 }

@@ -146,4 +146,15 @@ public final class MarisSpoofPlugin extends JavaPlugin {
     public PlatformScheduler platformScheduler() {
         return this.platformScheduler;
     }
+
+    public ProbeAnalyzer probeAnalyzer() {
+        if (this.probeAnalyzer == null && this.licenseGate != null) {
+            this.probeAnalyzer = this.licenseGate.reloadProbeAnalyzer();
+        }
+        return this.probeAnalyzer;
+    }
+
+    public void invalidateProbeAnalyzer() {
+        this.probeAnalyzer = null;
+    }
 }

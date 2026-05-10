@@ -79,6 +79,14 @@ public final class LicenseGate {
         return this.remoteEngineClient.load(resolveBaseUrl(), this.verifiedKey, this.verifiedIpAddress);
     }
 
+    public ProbeAnalyzer reloadProbeAnalyzer() {
+        ProbeAnalyzer analyzer = loadProbeAnalyzer();
+        if (analyzer == null) {
+            this.plugin.getLogger().warning("Unable to load the protected probe analyzer from the license server. Reason=" + this.remoteEngineClient.lastFailureReason());
+        }
+        return analyzer;
+    }
+
     private void createLicenseFile(File licenseFile) {
         try {
             Files.writeString(licenseFile.toPath(), LICENSE_TEMPLATE, StandardCharsets.UTF_8);

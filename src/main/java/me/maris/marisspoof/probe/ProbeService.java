@@ -115,7 +115,8 @@ public final class ProbeService {
             debug("Skipped translatable probe for " + player.getName() + " because the player is using Geyser/Floodgate.");
             return;
         }
-        if (this.probeAnalyzer == null) {
+        ProbeAnalyzer analyzer = this.probeAnalyzer != null ? this.probeAnalyzer : this.plugin.probeAnalyzer();
+        if (analyzer == null) {
             debug("Skipped translatable probe for " + player.getName() + " because the remote analyzer is unavailable.");
             return;
         }
@@ -307,12 +308,17 @@ public final class ProbeService {
                     this.config.opsecDetector(),
                     this.config.clientSpooferGuard()
             );
-            AnalysisResult result = this.probeAnalyzer.analyze(response);
+            ProbeAnalyzer analyzer = this.probeAnalyzer != null ? this.probeAnalyzer : this.plugin.probeAnalyzer();
+            if (analyzer == null) {
+                return new AnalysisResult(List.of(), DetectionType.NONE);
+            }
+            AnalysisResult result = analyzer.analyze(response);
             if (result == null) {
                 return new AnalysisResult(List.of(), DetectionType.NONE);
             }
             return result;
         } catch (Throwable throwable) {
+            this.plugin.invalidateProbeAnalyzer();
             debug("Remote analyzer failed for " + player.getName() + ": " + throwable.getClass().getSimpleName());
             return new AnalysisResult(List.of(), DetectionType.NONE);
         }
@@ -467,9 +473,9 @@ public final class ProbeService {
 
     private Vector3i probePosition(Player player) {
         int baseX = player.getLocation().getBlockX();
-        int baseY = Math.max(player.getWorld().getMinHeight() + 1, player.getLocation().getBlockY() + 2);
+        int baseY = Math.max(player.getWorld().getMinHeight() + 1, player.getLocation().getBlockY() + 3);
         int baseZ = player.getLocation().getBlockZ();
-        return new Vector3i(baseX + 1, baseY, baseZ);
+        return new Vector3i(baseX, baseY, baseZ);
     }
 
     private String positionKey(Vector3i position) {
@@ -576,3 +582,4 @@ public final class ProbeService {
         }
     }
 }
+

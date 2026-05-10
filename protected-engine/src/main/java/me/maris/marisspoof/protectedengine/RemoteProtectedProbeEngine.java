@@ -7,13 +7,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import me.maris.marisspoof.engine.AnalysisResult;
-import me.maris.marisspoof.engine.DetectionType;
-import me.maris.marisspoof.engine.ProbeAnalyzer;
-import me.maris.marisspoof.engine.ProbeDefinition;
-import me.maris.marisspoof.engine.RawProbeResponse;
 
-public final class RemoteProtectedProbeEngine implements ProbeAnalyzer {
+public final class RemoteProtectedProbeEngine {
     private static final int SIGN_LINE_COUNT = 4;
     private static final String FABRIC_API_CANARY_KEY = "pack.source.fabricmod";
     private static final String OPSEC_TRANSLATION_SHIELD_LABEL = "OpSec / Key Translation Spoofer";
@@ -25,10 +20,17 @@ public final class RemoteProtectedProbeEngine implements ProbeAnalyzer {
     private static final String CLIENT_SPOOFER_KEY = "clientspoofer.options.title";
     private static final String CLIENT_SPOOFER_TOAST_KEY = "clientspoofer.toast.server_attempted_reading_mods";
 
-    @Override
-    public AnalysisResult analyze(RawProbeResponse response) {
-        if (response == null || response.lines() == null || response.definitions() == null) {
-            return new AnalysisResult(List.of(), DetectionType.NONE);
+    public Map<String, Object> analyzeMap(Map<String, Object> payload) {
+        if (payload == null) {
+            return result(List.of(), "NONE");
+        }
+        String[] lines = toStringArray(payload.get("lines"));
+        String rawBrand = stringValue(payload.get("rawBrand"));
+        boolean opsecDetector = booleanValue(payload.get("opsecDetector"));
+        boolean clientSpooferGuard = booleanValue(payload.get("clientSpooferGuard"));
+        List<Map<String, Object>> definitions = toDefinitions(payload.get("definitions"));
+        if (lines.length == 0 || definitions.isEmpty()) {
+            return result(List.of(), "NONE");
         }
 
         boolean fabricApiCanaryWasProbed = false;
@@ -39,15 +41,17 @@ public final class RemoteProtectedProbeEngine implements ProbeAnalyzer {
         int translatedKeyCount = 0;
         Set<String> detectedLabels = new LinkedHashSet<>();
 
-        List<List<ProbeDefinition>> lineDefinitions = partitionDefinitions(response.definitions());
-        for (int lineIndex = 0; lineIndex < Math.min(response.lines().length, lineDefinitions.size()); lineIndex++) {
-            String got = normalize(response.lines()[lineIndex]);
+        List<List<Map<String, Object>>> lineDefinitions = partitionDefinitions(definitions);
+        for (int lineIndex = 0; lineIndex < Math.min(lines.length, lineDefinitions.size()); lineIndex++) {
+            String got = normalize(lines[lineIndex]);
             if (got.isEmpty()) {
                 continue;
             }
-            for (ProbeDefinition definition : lineDefinitions.get(lineIndex)) {
-                boolean stayedRaw = containsRawTranslationKey(got, definition.translationKey());
-                if (FABRIC_API_CANARY_KEY.equalsIgnoreCase(definition.translationKey())) {
+            for (Map<String, Object> definition : lineDefinitions.get(lineIndex)) {
+                String translationKey = stringValue(definition.get("translationKey"));
+                String label = stringValue(definition.get("label"));
+                boolean stayedRaw = containsRawTranslationKey(got, translationKey);
+                if (FABRIC_API_CANARY_KEY.equalsIgnoreCase(translationKey)) {
                     fabricApiCanaryWasProbed = true;
                     if (stayedRaw) {
                         fabricApiCanaryStayedRaw = true;
@@ -55,7 +59,7 @@ public final class RemoteProtectedProbeEngine implements ProbeAnalyzer {
                         fabricApiCanaryTranslated = true;
                     }
                 }
-                if (CLIENT_SPOOFER_KEY.equalsIgnoreCase(definition.translationKey()) || CLIENT_SPOOFER_TOAST_KEY.equalsIgnoreCase(definition.translationKey())) {
+                if (CLIENT_SPOOFER_KEY.equalsIgnoreCase(translationKey) || CLIENT_SPOOFER_TOAST_KEY.equalsIgnoreCase(translationKey)) {
                     if (!stayedRaw) {
                         clientSpooferKeyTranslated = true;
                     }
@@ -64,46 +68,43 @@ public final class RemoteProtectedProbeEngine implements ProbeAnalyzer {
                     rawKeyCount++;
                 } else {
                     translatedKeyCount++;
-                    detectedLabels.add(definition.label());
+                    detectedLabels.add(label);
                 }
             }
         }
 
         boolean canaryShield = fabricApiCanaryWasProbed && fabricApiCanaryStayedRaw && !fabricApiCanaryTranslated;
         boolean ratioShield = rawKeyCount >= OPSEC_MIN_RAW_KEYS && translatedKeyCount <= OPSEC_MAX_TRANSLATED_KEYS;
-        String rawBrand = response.rawBrand() == null ? "" : response.rawBrand();
         boolean moddedBrand = isModdedBrand(rawBrand);
         boolean vanillaBrand = isVanillaBrand(rawBrand);
-        boolean strictVanillaSpoofShape = response.clientSpooferGuard()
+        boolean strictVanillaSpoofShape = clientSpooferGuard
                 && vanillaBrand
                 && rawKeyCount >= CLIENT_SPOOFER_MIN_RAW_KEYS
                 && translatedKeyCount <= CLIENT_SPOOFER_MAX_TRANSLATED_KEYS;
         boolean clientSpooferShape = clientSpooferKeyTranslated || strictVanillaSpoofShape;
         if (clientSpooferShape) {
             detectedLabels.add(CLIENT_SPOOFER_LABEL);
-            return new AnalysisResult(List.copyOf(detectedLabels), DetectionType.CLIENT_SPOOFER);
+            return result(List.copyOf(detectedLabels), "CLIENT_SPOOFER");
         }
-        if (response.opsecDetector() && moddedBrand && (canaryShield || ratioShield)) {
+        if (opsecDetector && moddedBrand && (canaryShield || ratioShield)) {
             detectedLabels.add(OPSEC_TRANSLATION_SHIELD_LABEL);
-            return new AnalysisResult(List.copyOf(detectedLabels), DetectionType.OPSEC);
+            return result(List.copyOf(detectedLabels), "OPSEC");
         }
         if (!detectedLabels.isEmpty()) {
-            return new AnalysisResult(List.copyOf(detectedLabels), DetectionType.MOD);
+            return result(List.copyOf(detectedLabels), "MOD");
         }
-        return new AnalysisResult(List.of(), DetectionType.NONE);
+        return result(List.of(), "NONE");
     }
 
-    public Map<String, Object> analyzeMap(Map<String, Object> payload) {
-        RawProbeResponse response = fromMap(payload);
-        AnalysisResult result = analyze(response);
+    private Map<String, Object> result(List<String> detectedLabels, String type) {
         Map<String, Object> out = new HashMap<>();
-        out.put("detectedLabels", result.detectedLabels());
-        out.put("type", result.type().name());
+        out.put("detectedLabels", detectedLabels);
+        out.put("type", type);
         return out;
     }
 
-    private List<List<ProbeDefinition>> partitionDefinitions(List<ProbeDefinition> definitions) {
-        List<List<ProbeDefinition>> lines = new ArrayList<>();
+    private List<List<Map<String, Object>>> partitionDefinitions(List<Map<String, Object>> definitions) {
+        List<List<Map<String, Object>>> lines = new ArrayList<>();
         for (int i = 0; i < SIGN_LINE_COUNT; i++) {
             lines.add(new ArrayList<>());
         }
@@ -144,29 +145,22 @@ public final class RemoteProtectedProbeEngine implements ProbeAnalyzer {
     }
 
     @SuppressWarnings("unchecked")
-    private RawProbeResponse fromMap(Map<String, Object> payload) {
-        String[] lines = toStringArray(payload.get("lines"));
-        String baseline = stringValue(payload.get("baseline"));
-        String token = stringValue(payload.get("token"));
-        String rawBrand = stringValue(payload.get("rawBrand"));
-        boolean opsecDetector = booleanValue(payload.get("opsecDetector"));
-        boolean clientSpooferGuard = booleanValue(payload.get("clientSpooferGuard"));
-        List<ProbeDefinition> definitions = new ArrayList<>();
-        Object definitionsValue = payload.get("definitions");
+    private List<Map<String, Object>> toDefinitions(Object definitionsValue) {
+        List<Map<String, Object>> definitions = new ArrayList<>();
         if (definitionsValue instanceof List<?> list) {
             for (Object entry : list) {
                 if (entry instanceof Map<?, ?> definitionMap) {
-                    definitions.add(new ProbeDefinition(
-                            stringValue(definitionMap.get("translationKey")),
-                            stringValue(definitionMap.get("label")),
-                            booleanValue(definitionMap.get("alert")),
-                            booleanValue(definitionMap.get("punish")),
-                            stringValue(definitionMap.get("method"))
-                    ));
+                    Map<String, Object> normalized = new HashMap<>();
+                    normalized.put("translationKey", stringValue(definitionMap.get("translationKey")));
+                    normalized.put("label", stringValue(definitionMap.get("label")));
+                    normalized.put("alert", booleanValue(definitionMap.get("alert")));
+                    normalized.put("punish", booleanValue(definitionMap.get("punish")));
+                    normalized.put("method", stringValue(definitionMap.get("method")));
+                    definitions.add(normalized);
                 }
             }
         }
-        return new RawProbeResponse(lines, baseline, token, rawBrand, definitions, opsecDetector, clientSpooferGuard);
+        return definitions;
     }
 
     private String[] toStringArray(Object value) {
