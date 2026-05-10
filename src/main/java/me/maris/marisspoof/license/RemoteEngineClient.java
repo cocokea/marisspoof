@@ -8,13 +8,22 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
+import java.lang.reflect.Method;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import javax.crypto.Cipher;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 import me.maris.marisspoof.MarisSpoofPlugin;
+import me.maris.marisspoof.engine.AnalysisResult;
+import me.maris.marisspoof.engine.DetectionType;
 import me.maris.marisspoof.engine.ProbeAnalyzer;
+import me.maris.marisspoof.engine.ProbeDefinition;
+import me.maris.marisspoof.engine.RawProbeResponse;
 
 final class RemoteEngineClient {
     private static final String ENGINE_ENDPOINT = "/api/protected/probe-engine";
@@ -54,7 +63,19 @@ final class RemoteEngineClient {
             RemoteProtectedClassLoader classLoader = new RemoteProtectedClassLoader(this.plugin.getClass().getClassLoader());
             Class<?> loaded = classLoader.define(payload.className(), classBytes);
             Object instance = loaded.getDeclaredConstructor().newInstance();
-            return instance instanceof ProbeAnalyzer analyzer ? analyzer : null;
+            if (instance instanceof ProbeAnalyzer analyzer) {
+                return analyzer;
+            }
+            Method fallback = loaded.getMethod("analyzeMap", Map.class);
+            return response -> {
+                try {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> out = (Map<String, Object>) fallback.invoke(instance, toPayloadMap(response));
+                    return fromResultMap(out);
+                } catch (Throwable ignored) {
+                    return new AnalysisResult(List.of(), DetectionType.NONE);
+                }
+            };
         } catch (Throwable ignored) {
             return null;
         }
@@ -144,5 +165,50 @@ final class RemoteEngineClient {
 
     private String escapeJson(String value) {
         return value.replace("\\", "\\\\").replace("\"", "\\\"");
+    }
+
+    private Map<String, Object> toPayloadMap(RawProbeResponse response) {
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("lines", List.of(response.lines()));
+        payload.put("baseline", response.baseline());
+        payload.put("token", response.token());
+        payload.put("rawBrand", response.rawBrand());
+        payload.put("opsecDetector", response.opsecDetector());
+        payload.put("clientSpooferGuard", response.clientSpooferGuard());
+        List<Map<String, Object>> definitions = new ArrayList<>();
+        for (ProbeDefinition definition : response.definitions()) {
+            Map<String, Object> row = new HashMap<>();
+            row.put("translationKey", definition.translationKey());
+            row.put("label", definition.label());
+            row.put("alert", definition.alert());
+            row.put("punish", definition.punish());
+            row.put("method", definition.method());
+            definitions.add(row);
+        }
+        payload.put("definitions", definitions);
+        return payload;
+    }
+
+    private AnalysisResult fromResultMap(Map<String, Object> out) {
+        if (out == null) {
+            return new AnalysisResult(List.of(), DetectionType.NONE);
+        }
+        List<String> labels = new ArrayList<>();
+        Object labelsValue = out.get("detectedLabels");
+        if (labelsValue instanceof List<?> list) {
+            for (Object entry : list) {
+                if (entry != null) {
+                    labels.add(String.valueOf(entry));
+                }
+            }
+        }
+        String typeName = String.valueOf(out.getOrDefault("type", "NONE"));
+        DetectionType type;
+        try {
+            type = DetectionType.valueOf(typeName);
+        } catch (IllegalArgumentException ignored) {
+            type = DetectionType.NONE;
+        }
+        return new AnalysisResult(List.copyOf(labels), type);
     }
 }

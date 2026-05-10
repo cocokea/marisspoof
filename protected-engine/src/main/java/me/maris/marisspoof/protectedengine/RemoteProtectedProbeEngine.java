@@ -1,9 +1,11 @@
 package me.maris.marisspoof.protectedengine;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import me.maris.marisspoof.engine.AnalysisResult;
 import me.maris.marisspoof.engine.DetectionType;
@@ -91,6 +93,15 @@ public final class RemoteProtectedProbeEngine implements ProbeAnalyzer {
         return new AnalysisResult(List.of(), DetectionType.NONE);
     }
 
+    public Map<String, Object> analyzeMap(Map<String, Object> payload) {
+        RawProbeResponse response = fromMap(payload);
+        AnalysisResult result = analyze(response);
+        Map<String, Object> out = new HashMap<>();
+        out.put("detectedLabels", result.detectedLabels());
+        out.put("type", result.type().name());
+        return out;
+    }
+
     private List<List<ProbeDefinition>> partitionDefinitions(List<ProbeDefinition> definitions) {
         List<List<ProbeDefinition>> lines = new ArrayList<>();
         for (int i = 0; i < SIGN_LINE_COUNT; i++) {
@@ -130,5 +141,56 @@ public final class RemoteProtectedProbeEngine implements ProbeAnalyzer {
                 || lower.contains("forge")
                 || lower.contains("neoforge")
                 || lower.contains("modded");
+    }
+
+    @SuppressWarnings("unchecked")
+    private RawProbeResponse fromMap(Map<String, Object> payload) {
+        String[] lines = toStringArray(payload.get("lines"));
+        String baseline = stringValue(payload.get("baseline"));
+        String token = stringValue(payload.get("token"));
+        String rawBrand = stringValue(payload.get("rawBrand"));
+        boolean opsecDetector = booleanValue(payload.get("opsecDetector"));
+        boolean clientSpooferGuard = booleanValue(payload.get("clientSpooferGuard"));
+        List<ProbeDefinition> definitions = new ArrayList<>();
+        Object definitionsValue = payload.get("definitions");
+        if (definitionsValue instanceof List<?> list) {
+            for (Object entry : list) {
+                if (entry instanceof Map<?, ?> definitionMap) {
+                    definitions.add(new ProbeDefinition(
+                            stringValue(definitionMap.get("translationKey")),
+                            stringValue(definitionMap.get("label")),
+                            booleanValue(definitionMap.get("alert")),
+                            booleanValue(definitionMap.get("punish")),
+                            stringValue(definitionMap.get("method"))
+                    ));
+                }
+            }
+        }
+        return new RawProbeResponse(lines, baseline, token, rawBrand, definitions, opsecDetector, clientSpooferGuard);
+    }
+
+    private String[] toStringArray(Object value) {
+        if (value instanceof String[] strings) {
+            return strings;
+        }
+        if (value instanceof List<?> list) {
+            String[] out = new String[list.size()];
+            for (int i = 0; i < list.size(); i++) {
+                out[i] = stringValue(list.get(i));
+            }
+            return out;
+        }
+        return new String[0];
+    }
+
+    private String stringValue(Object value) {
+        return value == null ? "" : String.valueOf(value);
+    }
+
+    private boolean booleanValue(Object value) {
+        if (value instanceof Boolean bool) {
+            return bool;
+        }
+        return Boolean.parseBoolean(stringValue(value));
     }
 }
