@@ -1,0 +1,23 @@
+name: Push Webhook
+
+on:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Discord webhook
+        env:
+          WEBHOOK_URL: 'https://discord.com/api/webhooks/1502963832597909594/78cQR_8ghPQBza3lQR-d7m0cvnAuq0h33usty_rRf0BsFaepmvdI74-ukq-TqbCkmfKq'
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+        run: |
+          payload=$(jq -n --arg repo "$REPO" --arg branch "$BRANCH" --arg sha "$SHA" --arg actor "$ACTOR" --arg message "$MESSAGE" --arg url "$URL" '{content: ("[" + $repo + "] new push on `" + $branch + "` by **" + $actor + "**\n`" + ($sha[0:7]) + "` " + $message + "\n" + $url)}')
+          curl -H "Content-Type: application/json" -d "$payload" "$WEBHOOK_URL"

@@ -1,0 +1,8 @@
+# MarisSpoof sounds
+# Use Bukkit sound enum names, for example BLOCK_NOTE_BLOCK_BELL.
+
+alert: BLOCK_NOTE_BLOCK_BELL
+alerts-enabled: BLOCK_BEACON_ACTIVATE
+alerts-disabled: BLOCK_BEACON_DEACTIVATE
+translate-sent: BLOCK_NOTE_BLOCK_COW_BELL
+no-mods-found: ENTITY_VILLAGER_NO

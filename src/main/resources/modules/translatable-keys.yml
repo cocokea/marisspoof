@@ -1,0 +1,2290 @@
+mods:
+  key.meteor-client.open-gui:
+    label: Meteor Client
+    alert: true
+    method: BOTH
+  item.meteorplus.logo:
+    label: Meteor Plus
+    alert: true
+  item.meteorplus.logo_mods:
+    label: Meteor Plus
+    alert: true
+  key.wurst.zoom:
+    label: Wurst
+    alert: true
+    mode: KEYBIND
+  key.xynis.gui:
+    label: Xynis
+    alert: true
+    mode: KEYBIND
+  key.killaura:
+    label: Killaura (generic cheat)
+    alert: true
+  liquidbounce.generic.enabled:
+    label: LiquidBounce
+    alert: true
+  xray.config.toggle:
+    label: X-Ray
+    alert: true
+  x13.mod.xray:
+    label: X-Ray (X13)
+    alert: true
+  key.category.mace_attack_assistance:
+    label: Mace Attack Assistance
+    alert: true
+  info.worldSeeds:
+    label: SeedCracker
+    alert: true
+  opsec.config.title:
+    label: OpSec
+    alert: true
+  key.freecam.toggle:
+    label: Freecam
+    alert: true
+  key.zergatul.freecam.toggle:
+    label: Zergatul Freecam
+    alert: true
+  key.camerautils.zoom:
+    label: Camera Utils (zoom/freecam)
+    alert: true
+  baritone.overlay.cancel:
+    label: Baritone
+    alert: true
+  schematic.key.toggle:
+    label: Schematic Printer
+    alert: true
+  xray.single.cancel:
+    label: AdvancedXRay
+    alert: true
+  key.flymod.toggle:
+    label: FlyMod
+    alert: true
+  key.stepup.toggle:
+    label: StepUp
+    alert: true
+  key.crawl:
+    label: Crawl (1-block sneak)
+    alert: true
+  key.preciseblockplacing.toggle_enabled:
+    label: Precise Block Placing
+    alert: true
+  key.autoswitch.toggle:
+    label: AutoSwitch
+    alert: true
+  key.autoattack.afkAttack:
+    label: AutoAttack
+    alert: true
+  key.autotools.get_tool:
+    label: AutoTools
+    alert: true
+  key.chestesp.toggle:
+    label: ChestESP
+    alert: true
+  key.playerhighlighter.toggle:
+    label: Player Highlighter
+    alert: true
+  key.slotswap.swap:
+    label: SlotSwap
+    alert: true
+  key.vekquickturn.quickturn:
+    label: QuickTurn
+    alert: true
+  key.invmove.modules:
+    label: InvMove (move-in-GUI)
+    alert: true
+  keybind.invmove.toggleMove:
+    label: InvMove (move-in-GUI)
+    alert: true
+  text.keepthatinventoryopen.settings:
+    label: KeepThatInventoryOpen (move-in-GUI)
+    alert: true
+  options.keepthatinventoryopen.enabled:
+    label: KeepThatInventoryOpen (move-in-GUI)
+    alert: true
+  text.dho.config.screen:
+    label: Dokko's Hotbar Optimizer
+    alert: true
+  key.nodelaymod.category:
+    label: No Delay Mod
+    alert: true
+  com.kadalyst.nojumpdelay.toggleMod:
+    label: No Jump Delay
+    alert: true
+  pingbypass.key.open:
+    label: PingBypass
+    alert: true
+  tnth.key.toggle:
+    label: TNTHelper
+    alert: true
+  cui.menu.toggle:
+    label: WorldEdit CUI
+    alert: false
+  tph.key.activate:
+    label: TeleportHack
+    alert: true
+  gui.xaero_OK:
+    label: Xaero’s Minimap
+    alert: true
+  gui.xaero_on:
+    label: Xaero’s Minimap
+    alert: true
+  gui.xaero_off:
+    label: Xaero’s World Map
+    alert: true
+  gui.xaero_minimap_settings:
+    label: Xaero’s Minimap
+    alert: true
+  xaeros-map-chest-tracker-integration.noMinimapFound.message:
+    label: xaeros-map-chest-tracker-integration
+    alert: true
+  modules.meteor-client.speed:
+    label: Meteor Client
+    alert: true
+  lines:
+    label: JourneyMap
+    alert: true
+  maplink.category.minimap:
+    label: Map Link
+    alert: true
+  key.minimap.voxelmapmenu:
+    label: VoxelMap
+    alert: true
+  xaeroplus.gui.on:
+    label: XaeroPlus (HUD tweaks)
+    alert: true
+  key.glitchifyed.quick_hotkeys.equip_totem:
+    label: QuickHotkeys
+    alert: true
+  autoclicker-fabric.hud.holding:
+    label: AutoClicker
+    alert: true
+  key.inventory_tabs.key.next_tab:
+    label: InventoryTabs
+    alert: true
+  key.autofish.open_gui:
+    label: Autofish
+    alert: true
+  key.p1x3lc0w.invutil.autoTool:
+    label: InvUtil (Auto Tool)
+    alert: true
+  key.chesttracker.open_gui:
+    label: Chest Tracker
+    alert: true
+  key.easierchests.sortchest:
+    label: EasierChests
+    alert: true
+  key.inventory_control_tweaks.drag_out_of_inventory_modifier:
+    label: Inventory Control Tweaks
+    alert: true
+  tweakeroo.message.toggled:
+    label: Tweakeroo
+    alert: true
+  tweakeroo.message.value.on:
+    label: Tweakeroo
+    alert: true
+  key.shouldersurfing.free_look:
+    label: Shoulder Surfing Reloaded
+    alert: true
+  key.shouldersurfing.swap_shoulder:
+    label: Shoulder Surfing Reloaded
+    alert: true
+  'Restore Screen':
+    label: UIUtils (Classic)
+    alert: true
+    mode: KEYBIND
+  'Restore Screen ID: "default"':
+    label: UIUtils (Latest)
+    alert: true
+    mode: KEYBIND
+  key.record.desc:
+    label: Replay Mod
+    alert: false
+  meteor-additions.error:
+    label: MeteorAdditions
+    alert: true
+  meteor-additions.presets:
+    label: MeteorAdditions
+    alert: true
+  gui.version.no:
+    label: CatLean
+    alert: true
+  gui.discord.no:
+    label: CatLean
+    alert: true
+  text.autoconfig.customclientbrand.title:
+    label: Custom Client Brand
+    alert: true
+  text.autoconfig.customclientbrand.option.customBrand:
+    label: Custom Client Brand
+    alert: true
+  world_preview.preview.title-full:
+    label: World Preview
+    alert: true
+  worldtools.key.categories:
+    label: WorldTools
+    alert: true
+  key.raax.toggle_xray:
+    label: AntiAntiXray
+    alert: true
+    mode: KEYBIND
+  text.autoconfig.accurateblockplacement.title:
+    label: Accurate Block Placement
+    alert: true
+  key.accurate_breaking.switch:
+    label: Accurate Breaking
+    alert: false
+  category.accurate_breaking.main:
+    label: Accurate Breaking
+    alert: false
+  auto-totem.midnightconfig.title:
+    label: Sillys Auto Totem
+    alert: true
+  key.seedMap:
+    label: SeedMapper
+    alert: true
+  "commands.nbc:crack.started":
+    label: NetherBedrockCracker
+    alert: true
+  commands.cplugins.found:
+    label: clientcommands
+    alert: true
+  clientsort.name:
+    label: ClientSort
+    alert: true
+  gavinsmod.mod.tracer.chest:
+    label: gavinsmod
+    alert: true
+  key.commandkeys.main:
+    label: CommandKeys
+    alert: true
+  ias.title:
+    label: In-GameAccountSwitcher
+    alert: false
+  category.cameratweaks.cameratweaks:
+    label: Camera Tweaks
+    alert: true
+  category.visiblebarriers:
+    label: VisibleBarriers
+    alert: true
+  'generator:seedfindermod:seed_finder_world':
+    label: SeedFinder
+    alert: true
+  text.autoconfig.playertracker.option.enabled:
+    label: PlayerTracker
+    alert: true
+  text.autoconfig.player-locator-plus.option.enabled:
+    label: playerlocator
+    alert: true
+  camenh.config.title:
+    label: Camera Enhancements
+    alert: true
+  eplt.create.language.name:
+    label: Language Translator (Mod)
+    alert: true
+  key.worlddownloader.export:
+    label: WorldDownloader
+    alert: true
+    mode: KEYBIND
+  key.category.omniscience:
+    label: Omniscience (Invisibility Revealer)
+    alert: true
+  gui.menu.cosmeticstudio.next:
+    label: Essential Mod
+    alert: false
+  category.playeresp.main:
+    label: PlayerESP
+    alert: true
+  key.categories.fasterblockplacement:
+    label: Faster Block Placement
+    alert: true
+  key.proplacer.fast_placement:
+    label: Pro Placer
+    alert: true
+  key.category.proplacer.main:
+    label: Pro Placer
+    alert: true
+  key.smartblockplacement.switch_smart_placement:
+    label: SmartBlockPlacement
+    alert: true
+  text.smartblockplacement.enabled_smart_placement:
+    label: SmartBlockPlacement
+    alert: true
+  config.mace_attack_assistance.title:
+    label: Mace Attack Assistance
+    alert: true
+  text.autoconfig.simple_auto_attack.title:
+    label: Simple Auto Attack
+    alert: true
+  'Open paradise command':
+    label: ParadiseClient
+    alert: true
+    mode: KEYBIND
+  worldmap.title:
+    label: Voyagermap
+    alert: true
+  key.minimap2.show_map:
+    label: Pixel MINIMAP
+    alert: true
+  Ethanol:
+    label: Ethanol Backdoor
+    alert: true
+    mode: KEYBIND
+  sodium.option_impact.low:
+    label: Sodium
+    alert: false
+  sodium.option_impact.high:
+    label: Sodium
+    alert: false
+  liquidbounce.command.tps.description:
+    label: LiquidBounce
+    alert: true
+  text.cloth.reset_value:
+    label: Cloth Config API
+    alert: false
+  text.cloth-config.apply:
+    label: Cloth Config API
+    alert: false
+  iris.keybinds:
+    label: Iris Shaders
+    alert: false
+  label.iris.true:
+    label: Iris Shaders
+    alert: false
+  key.entityculling.toggle:
+    label: Entity Culling
+    alert: false
+  text.entityculling.title:
+    label: Entity Culling
+    alert: false
+  modmenu.kofi:
+    label: Mod Menu
+    alert: false
+  modmenu.wiki:
+    label: Mod Menu
+    alert: false
+  yacl.gui.save:
+    label: YetAnotherConfigLib (YACL)
+    alert: false
+  yacl.gui.undo:
+    label: YetAnotherConfigLib (YACL)
+    alert: false
+  sodium-extra.option.fog:
+    label: Sodium Extra
+    alert: false
+  sodium-extra.option.sky:
+    label: Sodium Extra
+    alert: false
+  config.entity_features:
+    label: ETF Entity Texture Features
+    alert: false
+  config.entity_features.undo:
+    label: ETF Entity Texture Features
+    alert: false
+  key.modernfix:
+    label: ModernFix
+    alert: false
+  modernfix.config:
+    label: ModernFix
+    alert: false
+  of.message.capeOFEnabled:
+    label: OptiFine
+    alert: false
+  of.message.fogFast:
+    label: OptiFine
+    alert: false
+  rso.search_bar_empty:
+    label: Reese's Sodium Options
+    alert: false
+  modmenu.summaryTranslation.reeses-sodium-options:
+    label: Reese's Sodium Options
+    alert: false
+  entity_model_features.title:
+    label: EMF Entity Model Features
+    alert: false
+  entity_model_features.config.lod:
+    label: EMF Entity Model Features
+    alert: false
+  text.nea.title:
+    label: Not Enough Animations
+    alert: false
+  text.nea.holdUpTarget:
+    label: Not Enough Animations
+    alert: false
+  key.antispoof.translate:
+    label: Spoofing Translation
+    alert: true
+  options.continuity.title:
+    label: Continuity
+    alert: false
+  options.continuity.disable_ctm:
+    label: Continuity
+    alert: false
+  toast.dynamic_fps.error:
+    label: Dynamic FPS
+    alert: false
+  config.dynamic_fps.title:
+    label: Dynamic FPS
+    alert: false
+  text.skinlayers.reset:
+    label: 3D Skin Layers
+    alert: false
+  text.skinlayers.title:
+    label: 3D Skin Layers
+    alert: false
+  key.nochatreports.cmd:
+    label: No Chat Reports
+    alert: false
+  key.nochatreports.ctrl:
+    label: No Chat Reports
+    alert: false
+  moreculling.config.resetCache:
+    label: More Culling
+    alert: false
+  moreculling.title:
+    label: More Culling
+    alert: false
+  key.whisper:
+    label: Simple Voice Chat
+    alert: false
+  key.hide_icons:
+    label: Simple Voice Chat
+    alert: false
+  jade.fe:
+    label: Jade
+    alert: false
+  jade.up:
+    label: Jade
+    alert: false
+  tag.item.c.dyes:
+    label: Balm
+    alert: false
+  tag.item.c.eggs:
+    label: Balm
+    alert: false
+  cloth_config.sound_physics_remastered.enabled:
+    label: Sound Physics Remastered
+    alert: false
+  cloth_config.sound_physics_remastered.settings:
+    label: Sound Physics Remastered
+    alert: false
+  modmenu.bluesky:
+    label: LambDynamicLights
+    alert: false
+  lambdynlights.menu.title:
+    label: LambDynamicLights
+    alert: false
+  fancymenu.credits:
+    label: FancyMenu
+    alert: false
+  fancymenu.editor.edit:
+    label: FancyMenu
+    alert: false
+  jei.config:
+    label: Just Enough Items
+    alert: false
+  gui.add:
+    label: CreativeCore
+    alert: false
+  gui.day:
+    label: CreativeCore
+    alert: false
+  text.autoconfig.chat_heads.title:
+    label: Chat Heads
+    alert: false
+  text.chat_heads.config.error.title:
+    label: Chat Heads
+    alert: false
+  __Tags:
+    label: Bookshelf
+    alert: false
+  __days:
+    label: Bookshelf
+    alert: false
+  language.default.tooltip:
+    label: Language Reload
+    alert: false
+  debug.reload_languages.help:
+    label: Language Reload
+    alert: false
+  text.owo.config.search:
+    label: oo (owo-lib)
+    alert: false
+  text.owo.config.sections:
+    label: oo (owo-lib)
+    alert: false
+  value.ebe.all:
+    label: Enhanced Block Entities
+    alert: false
+  value.ebe.few:
+    label: Enhanced Block Entities
+    alert: false
+  debugify.misc:
+    label: Debugify
+    alert: false
+  debugify.name:
+    label: Debugify
+    alert: false
+  menu.pf.title:
+    label: Presence Footsteps
+    alert: false
+  menu.pf.stance:
+    label: Presence Footsteps
+    alert: false
+  commands.terrablender.biomeparams.failed:
+    label: TerraBlender
+    alert: false
+  commands.terrablender.biomeparams.success:
+    label: TerraBlender
+    alert: false
+  format.betterf3.fps:
+    label: BetterF3
+    alert: false
+  config.betterf3.title:
+    label: BetterF3
+    alert: false
+  config.fallingleaves2.is_conifer:
+    label: Falling Leaves
+    alert: false
+  text.autoconfig.fallingleaves2.title:
+    label: Falling Leaves
+    alert: false
+  wood_type.afc.fig:
+    label: Moonlight Lib
+    alert: false
+  wood_type.afc.ipe:
+    label: Moonlight Lib
+    alert: false
+  container.shulkerbox.empty:
+    label: Shulker Box Tooltip
+    alert: false
+  shulkerboxtooltip.hint.full:
+    label: Shulker Box Tooltip
+    alert: false
+  options.sort:
+    label: Controlling
+    alert: false
+  options.sortAZ:
+    label: Controlling
+    alert: false
+  config.visuality.title:
+    label: Visuality
+    alert: false
+  config.visuality.general:
+    label: Visuality
+    alert: false
+  options.search:
+    label: Searchables
+    alert: false
+  modmenu.descriptionTranslation.searchables:
+    label: Searchables
+    alert: false
+  inventoryprofiles.update.or:
+    label: Inventory Profiles Next
+    alert: true
+  inventoryprofiles.update.get:
+    label: Inventory Profiles Next
+    alert: true
+  config.citresewn.title:
+    label: CIT Resewn
+    alert: false
+  config.citresewn.configure:
+    label: CIT Resewn
+    alert: false
+  text.rei.back:
+    label: Roughly Enough Items (REI)
+    alert: false
+  selectWorld.cherishedworlds.favorite:
+    label: Cherished Worlds
+    alert: false
+  selectWorld.cherishedworlds.unfavorite:
+    label: Cherished Worlds
+    alert: false
+  item.patchouli.guide_book:
+    label: Patchouli
+    alert: false
+  patchouli.gui.lexicon.sad:
+    label: Patchouli
+    alert: false
+  libipn.common.gui.config.no:
+    label: libIPN
+    alert: false
+  libipn.common.gui.config.on:
+    label: libIPN
+    alert: false
+  options.capes.other:
+    label: Capes
+    alert: false
+  options.capes.title:
+    label: Capes
+    alert: false
+  embeddium.conflicting_mod:
+    label: Embeddium
+    alert: false
+  cobblemon.ui.lv:
+    label: Cobblemon
+    alert: false
+  npc.sacchi.name:
+    label: Cobblemon
+    alert: false
+  key.optigui.inspect:
+    label: OptiGUI
+    alert: false
+  key.categories.optigui:
+    label: OptiGUI
+    alert: false
+  disabledNote:
+    label: Distant Horizons
+    alert: false
+  distanthorizons.title:
+    label: Distant Horizons
+    alert: false
+  curios.name:
+    label: Curios API
+    alert: false
+  curios.slot:
+    label: Curios API
+    alert: false
+  betterstats:
+    label: Better Statistics Screen
+    alert: false
+  betterstats.gui.tpsbs:
+    label: Better Statistics Screen
+    alert: false
+  category.fabricskyboxes:
+    label: FabricSkyboxes
+    alert: false
+  key.fabricskyboxes.toggle:
+    label: FabricSkyboxes
+    alert: false
+  puzzle.page.misc:
+    label: Puzzle
+    alert: false
+  puzzle.screen.title:
+    label: Puzzle
+    alert: false
+  midnightlib.wiki:
+    label: MidnightLib
+    alert: false
+  midnightlib.modrinth:
+    label: MidnightLib
+    alert: false
+  bobby.upgrade.done:
+    label: Bobby
+    alert: false
+  modmenu.descriptionTranslation.player-animator:
+    label: playerAnimator
+    alert: false
+  emi.page:
+    label: EMI
+    alert: false
+  emi.search:
+    label: EMI
+    alert: false
+  container.invalidBlock:
+    label: Visual Workbench
+    alert: false
+  tag.block.visualworkbench.unaltered_workbenches:
+    label: Visual Workbench
+    alert: false
+  text.autoconfig.template.option.value1:
+    label: Veinminer Enchantment
+    alert: false
+  text.autoconfig.template.option.firstTemplate:
+    label: Veinminer Enchantment
+    alert: false
+  key.travelersbackpack.sort:
+    label: Traveler's Backpack
+    alert: false
+  block.travelersbackpack.bat:
+    label: Traveler's Backpack
+    alert: false
+  fastquit.toast.title:
+    label: FastQuit
+    alert: false
+  fastquit.config.compat:
+    label: FastQuit
+    alert: false
+  betteradvancements.remaining:
+    label: Better Advancements
+    alert: false
+  modmenu.descriptionTranslation.betteradvancements:
+    label: Better Advancements
+    alert: false
+  inventoryhud.config.gui.invalpha:
+    label: InventoryHUD
+    alert: false
+  perspektive.distance:
+    label: Perspektive
+    alert: false
+  config.tiptapshow.categories.general:
+    label: TipTapShow
+    alert: false
+  rrls.configuration.ease:
+    label: Remove Reloading Screen
+    alert: false
+  rrls.configuration.type:
+    label: Remove Reloading Screen
+    alert: false
+  trinkets.slot.head.hat:
+    label: Trinkets
+    alert: false
+  trinkets.slot.hand.ring:
+    label: Trinkets
+    alert: false
+  modmenu.descriptionTranslation.placeholder-api:
+    label: Text Placeholder API
+    alert: false
+  option.animatica.animated_textures:
+    label: Animatica
+    alert: false
+  dynamiccrosshair.add:
+    label: Dynamic Crosshair
+    alert: false
+  dynamiccrosshair.edit:
+    label: Dynamic Crosshair
+    alert: false
+  fabrishot.config.delay:
+    label: Fabrishot
+    alert: false
+  fabrishot.config.title:
+    label: Fabrishot
+    alert: false
+  malilib.gui.button.ok:
+    label: MaLiLib
+    alert: false
+  text.wc.title:
+    label: Wavey Capes
+    alert: false
+  text.wc.setting.gravity:
+    label: Wavey Capes
+    alert: false
+  string.naturescompass.low:
+    label: Nature's Compass
+    alert: false
+  itemGroup.jars:
+    label: Supplementaries
+    alert: false
+  filled_map.igloo:
+    label: Supplementaries
+    alert: false
+  text.autoconfig.betterthirdperson.title:
+    label: Better Third Person
+    alert: false
+  text.autoconfig.betterthirdperson.option.followYaw:
+    label: Better Third Person
+    alert: false
+  drippyloadingscreen.config:
+    label: Drippy Loading Screen
+    alert: false
+  drippyloadingscreen.config.button:
+    label: Drippy Loading Screen
+    alert: false
+  death.attack.bramble:
+    label: Biomes O' Plenty
+    alert: false
+  death.attack.fumarole:
+    label: Biomes O' Plenty
+    alert: false
+  physicsmod.gui.add:
+    label: Physics Mod
+    alert: false
+  polymorph.networking.failed:
+    label: Polymorph
+    alert: false
+  commands.polymorph.conflicts.success:
+    label: Polymorph
+    alert: false
+  controlify.error.hid:
+    label: Controlify (Controller support)
+    alert: false
+  controlify.gui.button:
+    label: Controlify (Controller support)
+    alert: false
+  fastload.button.debug:
+    label: Fastload
+    alert: false
+  fastload.screen.config:
+    label: Fastload
+    alert: false
+  pack.source.fabricmod:
+    label: Fabric Mod
+    alert: false
+  key.carry.desc:
+    label: Carry On
+    alert: false
+  config.borderlessmining.title:
+    label: Borderless Mining
+    alert: false
+  config.borderlessmining.general:
+    label: Borderless Mining
+    alert: false
+  rconfig.server.desc:
+    label: Resourceful Config
+    alert: false
+  rconfig.server.wiki:
+    label: Resourceful Config
+    alert: false
+  options.fullscreenType:
+    label: Cubes Without Borders
+    alert: false
+  options.pauseOnLostFocus:
+    label: Cubes Without Borders
+    alert: false
+  advancementinfo.infopane:
+    label: AdvancementInfo
+    alert: false
+  text.autoconfig.advancementinfo.title:
+    label: AdvancementInfo
+    alert: false
+  item.dnt.toxic_key:
+    label: Dungeons and Taverns
+    alert: false
+  item.dnt.shrine_key:
+    label: Dungeons and Taverns
+    alert: false
+  itemGroup.comforts:
+    label: Comforts
+    alert: false
+  comforts.skipping_day:
+    label: Comforts
+    alert: false
+  keycategory.invmove:
+    label: InvMove
+    alert: true
+  waystones:warp_plate:
+    label: Waystones
+    alert: false
+  waystones.iconCredits:
+    label: Waystones
+    alert: false
+  options.fsb-interop.mode:
+    label: FabricSkyBoxes Interop
+    alert: false
+  options.fsb-interop.title:
+    label: FabricSkyBoxes Interop
+    alert: false
+  text.chipped.craft:
+    label: Chipped
+    alert: false
+  text.chipped.single:
+    label: Chipped
+    alert: false
+  kiwi.config.low:
+    label: Kiwi
+    alert: false
+  kiwi.config.qol:
+    label: Kiwi
+    alert: false
+  make_bubbles_pop.midnightconfig.empty:
+    label: Make Bubbles Pop
+    alert: false
+  make_bubbles_pop.midnightconfig.title:
+    label: Make Bubbles Pop
+    alert: false
+  nvidium.options.mb:
+    label: Nvidium
+    alert: false
+  nvidium.options.pages.nvidium:
+    label: Nvidium
+    alert: false
+  item.held.two_handed:
+    label: Better Combat
+    alert: false
+  item.modifiers.two_handed:
+    label: Better Combat
+    alert: false
+  gui.xaero_pac_back:
+    label: Open Parties and Claims
+    alert: false
+  gui.xaero_pac_exit:
+    label: Open Parties and Claims
+    alert: false
+  block.handcrafted.oven:
+    label: Handcrafted
+    alert: false
+  block.handcrafted.bench:
+    label: Handcrafted
+    alert: false
+  be_config:
+    label: BetterEnd
+    alert: false
+  fluid.create.tea:
+    label: Create
+    alert: false
+  item.create.pulp:
+    label: Create
+    alert: false
+  firstperson.keybind:
+    label: First-person Model
+    alert: false
+  key.firstperson.toggle:
+    label: First-person Model
+    alert: false
+  gui.config.title:
+    label: CraftPresence
+    alert: false
+  gui.config.message.null:
+    label: CraftPresence
+    alert: false
+  bwncr.config.debugMode:
+    label: Bad Wither No Cookie - Reloaded
+    alert: false
+  bwncr.config.silenceUs:
+    label: Bad Wither No Cookie - Reloaded
+    alert: false
+  tag.c.boots:
+    label: Create Fabric
+    alert: false
+  tag.c.dough:
+    label: Create Fabric
+    alert: false
+  text.autoconfig.smoothboot.title:
+    label: ThreadTweak
+    alert: false
+  text.autoconfig.smoothboot.option.threadCount:
+    label: ThreadTweak
+    alert: false
+  tag.c.barrel:
+    label: BCLib
+    alert: false
+  blur.midnightconfig.ease:
+    label: Blur
+    alert: false
+  blur.midnightconfig._blur:
+    label: Blur
+    alert: false
+  tag.toms_storage.trims:
+    label: Tom's Simple Storage Mod
+    alert: false
+  block.toms_storage.trim:
+    label: Tom's Simple Storage Mod
+    alert: false
+  menu.cavedust.maxX:
+    label: Cave Dust
+    alert: false
+  menu.cavedust.maxY:
+    label: Cave Dust
+    alert: false
+  fc.button.up:
+    label: Fzzy Config
+    alert: false
+  fc.button.add:
+    label: Fzzy Config
+    alert: false
+  durabilitytooltip.info.bar.bar_line:
+    label: Durability Tooltip
+    alert: false
+  durabilitytooltip.info.text.damaged:
+    label: Durability Tooltip
+    alert: false
+  legendarytooltips.key.scrollTooltips:
+    label: Legendary Tooltips
+    alert: false
+  tcdcommons:
+    label: TCDCommons API
+    alert: false
+  tcdcommons.featured:
+    label: TCDCommons API
+    alert: false
+  sspb.pages.sspb_page.name:
+    label: Sodium Shadowy Path Blocks
+    alert: false
+  sspb.options.shadowyness.name:
+    label: Sodium Shadowy Path Blocks
+    alert: false
+  cull-less-leaves.title:
+    label: Cull Less Leaves
+    alert: false
+  cull-less-leaves.option.depth:
+    label: Cull Less Leaves
+    alert: false
+  chat.formatting.red:
+    label: Easy Anvils
+    alert: false
+  chat.formatting.aqua:
+    label: Easy Anvils
+    alert: false
+  toast.polytone.load_fail:
+    label: Polytone
+    alert: false
+  toast.polytone.lazy_load_fail:
+    label: Polytone
+    alert: false
+  itemGroup.railways:
+    label: "Create: Steam 'n' Rails"
+    alert: false
+  railways.whistle.set:
+    label: "Create: Steam 'n' Rails"
+    alert: false
+  itemGroup.lootr:
+    label: Lootr
+    alert: false
+  block.lootr.trophy:
+    label: Lootr
+    alert: false
+  key.showmeyourskin.global_toggle:
+    label: Show Me Your Skin
+    alert: false
+  key.showmeyourskin.open_settings:
+    label: Show Me Your Skin
+    alert: false
+  item.farmersdelight.ham:
+    label: Farmer's Delight
+    alert: false
+  item.farmersdelight.rice:
+    label: Farmer's Delight
+    alert: false
+  fluid.amendments.dye:
+    label: Amendments
+    alert: false
+  gui.amendments.ink.red:
+    label: Amendments
+    alert: false
+  resourcepack.highlight_extended.name:
+    label: Highlight
+    alert: false
+  itemGroup.deeperdarker:
+    label: Deeper and Darker
+    alert: false
+  key.deeperdarker.boost:
+    label: Deeper and Darker
+    alert: false
+  roughlyenoughprofessions.professions.title:
+    label: Roughly Enough Professions (REP)
+    alert: false
+  globalpacks.source.global:
+    label: Global Packs
+    alert: false
+  globalpacks.source.global_opt:
+    label: Global Packs
+    alert: false
+  bn_config:
+    label: BetterNether
+    alert: false
+  container.forge:
+    label: BetterNether
+    alert: false
+  text.autoconfig.client.title:
+    label: Boat Item View
+    alert: false
+  boatiview.configuration.title:
+    label: Boat Item View
+    alert: false
+  container.enchant.reRoll:
+    label: Easy Magic
+    alert: false
+  config.jamlib.open:
+    label: JamLib
+    alert: false
+  config.jamlib.reset:
+    label: JamLib
+    alert: false
+  tooltip.emiffect.color:
+    label: EMIffect
+    alert: false
+  tooltip.emiffect.harmful:
+    label: EMIffect
+    alert: false
+  key.waterdripsound.category:
+    label: Drip Sounds
+    alert: false
+  config.waterdripsound.enable:
+    label: Drip Sounds
+    alert: false
+  item.naturalist.fur:
+    label: Naturalist
+    alert: false
+  item.naturalist.bass:
+    label: Naturalist
+    alert: false
+  chat.seasons.extras:
+    label: Fabric Seasons
+    alert: false
+  tooltip.seasons.fall:
+    label: Fabric Seasons
+    alert: false
+  guardinventory.armor:
+    label: Guard Villagers
+    alert: false
+  guardinventory.health:
+    label: Guard Villagers
+    alert: false
+  immersive_aircraft.repair:
+    label: Immersive Aircraft
+    alert: false
+  immersive_aircraft.fat.out:
+    label: Immersive Aircraft
+    alert: false
+  sounds.config.ui:
+    label: Sounds
+    alert: false
+  sounds.config.mod:
+    label: Sounds
+    alert: false
+  chat.clienttweaks.on:
+    label: Client Tweaks
+    alert: false
+  chat.clienttweaks.off:
+    label: Client Tweaks
+    alert: false
+  message.tacz.pre:
+    label: TaCZ Timeless and Classics Zero
+    alert: false
+  block.tacz.statue:
+    label: TaCZ Timeless and Classics Zero
+    alert: false
+  sodiumdynamiclights.menu.title:
+    label: Sodium Dynamic Lights
+    alert: false
+  sodiumdynamiclights.option.mode:
+    label: Sodium Dynamic Lights
+    alert: false
+  notenoughcrashes.gui.failed:
+    label: Not Enough Crashes
+    alert: false
+  notenoughcrashes.gui.getLink:
+    label: Not Enough Crashes
+    alert: false
+  config.pack_id:
+    label: BisectHosting Server Integration Menu
+    alert: false
+  step.base.back:
+    label: BisectHosting Server Integration Menu
+    alert: false
+  item.minecraft.beehive:
+    label: FriendsFoes (Fabric/Quilt)
+    alert: false
+  toast.do_a_barrel_roll:
+    label: Do a Barrel Roll
+    alert: false
+  config.do_a_barrel_roll.hud:
+    label: Do a Barrel Roll
+    alert: false
+  text.paginated_advancements.group:
+    label: Paginated Advancements  Custom Frames
+    alert: false
+  text.paginated_advancements.expand_debug:
+    label: Paginated Advancements  Custom Frames
+    alert: false
+  stendhal.delete:
+    label: Stendhal
+    alert: false
+  stendhal.bookDir:
+    label: Stendhal
+    alert: false
+  key.craftingtweaks.clear:
+    label: Crafting Tweaks
+    alert: false
+  key.craftingtweaks.rotate:
+    label: Crafting Tweaks
+    alert: false
+  neat.keybind.toggle:
+    label: Neat
+    alert: false
+  neat.configuration.general:
+    label: Neat
+    alert: false
+  gui.obituary.id:
+    label: GraveStone Mod
+    alert: false
+  gui.obituary.name:
+    label: GraveStone Mod
+    alert: false
+  itemGroup.another_furniture:
+    label: Another Furniture
+    alert: false
+  key.feytweaks.openConfigKey:
+    label: FeyTweaks
+    alert: false
+  feytweaks.midnightconfig.signs:
+    label: FeyTweaks
+    alert: false
+  resourcify.browse.by:
+    label: Resourcify
+    alert: false
+  resourcify.type.world:
+    label: Resourcify
+    alert: false
+  citadel.gui.capes:
+    label: Citadel
+    alert: false
+  citadel.gui.reset:
+    label: Citadel
+    alert: false
+  argument.pehkui.type.invalid:
+    label: Pehkui
+    alert: false
+  commands.pehkui.scale.easing:
+    label: Pehkui
+    alert: false
+  fusion.resource_packs.warning_screen.title:
+    label: Fusion (Connected Textures)
+    alert: false
+  fusion.resource_packs.warning_screen.cancel:
+    label: Fusion (Connected Textures)
+    alert: false
+  dev.spartanweaponry.wip:
+    label: Spartan Weaponry
+    alert: false
+  item.spartanweaponry.bolt:
+    label: Spartan Weaponry
+    alert: false
+  chat.registry_name:
+    label: Dynamic Trees
+    alert: false
+  itemGroup.dynamictrees:
+    label: Dynamic Trees
+    alert: false
+  tooltip.toolstats.efficiency:
+    label: Tool Stats
+    alert: false
+  tooltip.toolstats.repaircost:
+    label: Tool Stats
+    alert: false
+  key.azurelib.fire:
+    label: AzureLib
+    alert: false
+  key.azurelib.scope:
+    label: AzureLib
+    alert: false
+  particlerain.title:
+    label: Particle Rain
+    alert: false
+  particlerain.FogOptions:
+    label: Particle Rain
+    alert: false
+  configmenusforge.gui.add:
+    label: Forge Config Screens
+    alert: false
+  configmenusforge.gui.edit:
+    label: Forge Config Screens
+    alert: false
+  bedrockify.hud.fps:
+    label: BedrockIfy
+    alert: false
+  bedrockify.options.on:
+    label: BedrockIfy
+    alert: false
+  key.veinmining.category:
+    label: Vein Mining
+    alert: false
+  key.veinmining.activate.desc:
+    label: Vein Mining
+    alert: false
+  death.attack.tesla_coil:
+    label: Create Crafts  Additions
+    alert: false
+  death.attack.barbed_wire:
+    label: Create Crafts  Additions
+    alert: false
+  zume:
+    label: Zume
+    alert: false
+  zume.quad:
+    label: Zume
+    alert: false
+  config.advancednetherite.client:
+    label: Advanced Netherite
+    alert: false
+  config.advancednetherite.common:
+    label: Advanced Netherite
+    alert: false
+  item.animal_feeding_trough.feeding_trough:
+    label: Animal Feeding Trough
+    alert: false
+  block.animal_feeding_trough.feeding_trough:
+    label: Animal Feeding Trough
+    alert: false
+  gui.creeperoverhaul.cosmetics:
+    label: Creeper Overhaul
+    alert: false
+  block.creeperoverhaul.tiny_cactus:
+    label: Creeper Overhaul
+    alert: false
+  defaultoptions.configuration.title:
+    label: Default Options
+    alert: false
+  defaultoptions.configuration.lockDifficulty:
+    label: Default Options
+    alert: false
+  gui.hardcorerevival.die:
+    label: Hardcore Revival
+    alert: false
+  gui.hardcorerevival.rescuing:
+    label: Hardcore Revival
+    alert: false
+  emi.emitrades.random_effect:
+    label: EMI Trades
+    alert: false
+  emi.emitrades.random_colored:
+    label: EMI Trades
+    alert: false
+  chloride.zoom:
+    label: Chloride (Embeddium/Sodium)
+    alert: false
+  chloride.world:
+    label: Chloride (Embeddium/Sodium)
+    alert: false
+  msg.request:
+    label: AntiGhost
+    alert: false
+  key.antighost.reveal:
+    label: AntiGhost
+    alert: false
+  text.autoconfig.titlefixer.title:
+    label: Title Fixer
+    alert: false
+  text.autoconfig.titlefixer.option.scoreboardMode:
+    label: Title Fixer
+    alert: false
+  emi_loot.and:
+    label: EMI Loot
+    alert: false
+  emi_loot.rolls:
+    label: EMI Loot
+    alert: false
+  enhanced_attack_indicator.midnightconfig.title:
+    label: Enhanced Attack Indicator
+    alert: false
+  enhanced_attack_indicator.midnightconfig.showSleep:
+    label: Enhanced Attack Indicator
+    alert: false
+  modmenu.donate:
+    label: Spawn Animations
+    alert: false
+  fpsreducer.key.openGui:
+    label: FPS Reducer
+    alert: false
+  fpsreducer.key.forceIdle:
+    label: FPS Reducer
+    alert: false
+  text.autoconfig.paxi-fabric-1_21.title:
+    label: Paxi
+    alert: false
+  text.autoconfig.paxi-fabric-1_21.option.general.loadFromBaseDatapacksDirectory:
+    label: Paxi
+    alert: false
+  wakes.gui.title:
+    label: Wakes
+    alert: false
+  waves.gui.title:
+    label: Wakes
+    alert: false
+  text.chatpatches.time:
+    label: Chat Patches
+    alert: false
+  text.chatpatches.hover:
+    label: Chat Patches
+    alert: false
+  itemGroup.stoneworks.main:
+    label: Stoneworks
+    alert: false
+  block.stoneworks.raw_purpur:
+    label: Stoneworks
+    alert: false
+  text.config.particular.title:
+    label: Particular
+    alert: false
+  text.config.particular.option.cascades:
+    label: Particular
+    alert: false
+  species.dtbop.fir:
+    label: Dynamic Trees - Biomes O' Plenty
+    alert: false
+  species.dtbop.dead:
+    label: Dynamic Trees - Biomes O' Plenty
+    alert: false
+  effecttimerplus.name:
+    label: Effect Timer Plus
+    alert: false
+  zeta.jei.hint_preamble:
+    label: Zeta
+    alert: false
+  zeta.misc.mod_disabled:
+    label: Zeta
+    alert: false
+  item.dynamictreesplus.chorus_seed:
+    label: Dynamic Trees
+    alert: false
+  block.dynamictreesplus.cactus_branch:
+    label: Dynamic Trees
+    alert: false
+  species.dtquark.ancient:
+    label: Dynamic Trees - Quark
+    alert: false
+  item.dtquark.ancient_seed:
+    label: Dynamic Trees - Quark
+    alert: false
+  text.fogoverrides.title:
+    label: Fog Overrides
+    alert: false
+  text.fogoverrides.keybinds:
+    label: Fog Overrides
+    alert: false
+  itemGroup.sophisticatedbackpacks:
+    label: Sophisticated Backpacks
+    alert: false
+  keybind.sophisticatedbackpacks.sort:
+    label: Sophisticated Backpacks
+    alert: false
+  filled_map.light:
+    label: Better Archeology
+    alert: false
+  advancements.vase:
+    label: Better Archeology
+    alert: false
+  ping-wheel.name:
+    label: Ping Wheel
+    alert: false
+  ping-wheel.unit.meters:
+    label: Ping Wheel
+    alert: false
+  sound.doapi.breath:
+    label: Let's Do API
+    alert: false
+  block.doapi.standard:
+    label: Let's Do API
+    alert: false
+  cullleaves.resourcepack.name:
+    label: Cull Leaves
+    alert: false
+  cullleaves.midnightconfig.title:
+    label: Cull Leaves
+    alert: false
+  trading_post.search:
+    label: Trading Post
+    alert: false
+  container.trading_post:
+    label: Trading Post
+    alert: false
+  generic.flatulence:
+    label: Artifacts
+    alert: false
+  generic.swim_speed:
+    label: Artifacts
+    alert: false
+  armorEffect.spikes:
+    label: Immersive Armors
+    alert: false
+  armorEffect.wither:
+    label: Immersive Armors
+    alert: false
+  veinminer.disabled.title:
+    label: Veinminer Hotkey
+    alert: false
+  category.veinminer-client:
+    label: Veinminer Hotkey
+    alert: false
+  example_mod.configuration.client:
+    label: TxniLib
+    alert: false
+  example_mod.configuration.example:
+    label: TxniLib
+    alert: false
+  structure.minecraft.igloo:
+    label: Explorer's Compass
+    alert: false
+  death.attack.rock:
+    label: AdventureZ
+    alert: false
+  death.attack.tinyEye:
+    label: AdventureZ
+    alert: false
+  gui.authme.button.auth:
+    label: Auth Me
+    alert: false
+  gui.authme.method.title:
+    label: Auth Me
+    alert: false
+  item.expandeddelight.salt:
+    label: Expanded Delight
+    alert: false
+  itemGroup.expandeddelight:
+    label: Expanded Delight
+    alert: false
+  death.attack.freddy:
+    label: Alex's Mobs
+    alert: false
+  item.alexsmobs._fur:
+    label: Alex's Mobs
+    alert: false
+  container.alchemist_table:
+    label: VillagersPlus
+    alert: false
+  itemGroup.villagersplus.group:
+    label: VillagersPlus
+    alert: false
+  itemGroup.oceansdelight:
+    label: Ocean's Delight
+    alert: false
+  item.oceansdelight.guardian:
+    label: Ocean's Delight
+    alert: false
+  trinkets.slot.charm.charm:
+    label: Charm of Undying
+    alert: false
+  charmofundying.networking.failed:
+    label: Charm of Undying
+    alert: false
+  biome.bro.river:
+    label: Traveler's Titles
+    alert: false
+  biome.limbo.hope:
+    label: Traveler's Titles
+    alert: false
+  key.imblocker.inputBlacklist:
+    label: IMBlocker
+    alert: false
+  key.imblocker.inputWhitelist:
+    label: IMBlocker
+    alert: false
+  _eol:
+    label: Sophisticated Core
+    alert: false
+  _author:
+    label: Sophisticated Core
+    alert: false
+  simplyswords.loot:
+    label: Simply Swords
+    alert: false
+  simplyswords.general:
+    label: Simply Swords
+    alert: false
+  item.philipsruins.bone_chunk:
+    label: Philips Ruins
+    alert: false
+  item.philipsruins.sculk_bone:
+    label: Philips Ruins
+    alert: false
+  smoothswapping.config.exit:
+    label: Smooth Swapping
+    alert: false
+  smoothswapping.config.menu:
+    label: Smooth Swapping
+    alert: false
+  block.snowrealmagic.slab:
+    label: Snow Real Magic
+    alert: false
+  block.snowrealmagic.wall:
+    label: Snow Real Magic
+    alert: false
+  itemGroup.copycats.main:
+    label: 'Create: Copycats'
+    alert: false
+  item.copycats.copycat_box:
+    label: 'Create: Copycats'
+    alert: false
+  itemGroup.magnumtorch.main:
+    label: Magnum Torch
+    alert: false
+  block.magnumtorch.magnum_torch.info:
+    label: Magnum Torch
+    alert: false
+  tag.c.cheeses:
+    label: Ad Astra
+    alert: false
+  tag.c.desh_ores:
+    label: Ad Astra
+    alert: false
+  block.sliceanddice.slicer:
+    label: Create Slice  Dice
+    alert: false
+  block.sliceanddice.wet_air:
+    label: Create Slice  Dice
+    alert: false
+  container.bartering_station:
+    label: Bartering Station
+    alert: false
+  block.barteringstation.bartering_station:
+    label: Bartering Station
+    alert: false
+  mod.twigs.name:
+    label: Twigs
+    alert: false
+  block.twigs.lamp:
+    label: Twigs
+    alert: false
+  key.ship_left:
+    label: Small Ships
+    alert: false
+  key.ship_right:
+    label: Small Ships
+    alert: false
+  config.tes.hud.armour:
+    label: TslatEntityStatus
+    alert: false
+  config.tes.hud.enabled:
+    label: TslatEntityStatus
+    alert: false
+  commands.export.start:
+    label: Dawn API
+    alert: false
+  entity.dawn.custom_tnt:
+    label: Dawn API
+    alert: false
+  block.vinery.loam:
+    label: Let's Do Vinery
+    alert: false
+  packAction.copyId.title:
+    label: Resource Pack Overrides
+    alert: false
+  packAction.copyId.success:
+    label: Resource Pack Overrides
+    alert: false
+  axiom.keybind:
+    label: Axiom
+    alert: true
+  axiom.tool.melt:
+    label: Axiom
+    alert: true
+  item.endrem.old_eye:
+    label: End Remastered
+    alert: false
+  bountiful.bounty:
+    label: Bountiful
+    alert: false
+  bountiful.decree:
+    label: Bountiful
+    alert: false
+  text.autoconfig.status-effect-bars.title:
+    label: Status Effect Bars
+    alert: false
+  text.autoconfig.status-effect-bars.category.hud:
+    label: Status Effect Bars
+    alert: false
+  option.detailarmorbar.title.etc:
+    label: Detail Armor Bar
+    alert: false
+  option.detailarmorbar.effects.thorn:
+    label: Detail Armor Bar
+    alert: false
+  entity.minecraft.villager.chefsdelight.chef:
+    label: Chef's Delight - Farmer's Delight Villagers
+    alert: false
+  entity.minecraft.villager.chefsdelight.cook:
+    label: Chef's Delight - Farmer's Delight Villagers
+    alert: false
+  config.waila.new:
+    label: WTHIT
+    alert: false
+  config.waila.tts:
+    label: WTHIT
+    alert: false
+  container.nether_chest:
+    label: Nether Chested
+    alert: false
+  block.netherchested.nether_chest:
+    label: Nether Chested
+    alert: false
+  block_type.bbb.beam:
+    label: Every Compat (Wood Good)
+    alert: false
+  block_type.bbb.trim:
+    label: Every Compat (Wood Good)
+    alert: false
+  block.seasonsextras.heater:
+    label: 'Fabric Seasons: Extras'
+    alert: false
+  block.seasonsextras.chiller:
+    label: 'Fabric Seasons: Extras'
+    alert: false
+  block.createdeco.decal_up:
+    label: Create Deco
+    alert: false
+  item.createdeco.gold_coin:
+    label: Create Deco
+    alert: false
+  crawl.gui.options_title:
+    label: Crawl
+    alert: false
+  modmenu.summaryTranslation.ksyxis:
+    label: Ksyxis
+    alert: false
+  modmenu.descriptionTranslation.ksyxis:
+    label: Ksyxis
+    alert: false
+  category.exposure:
+    label: Exposure
+    alert: false
+  gui.exposure.lenses:
+    label: Exposure
+    alert: false
+  config.endermanoverhaul.title:
+    label: Enderman Overhaul
+    alert: false
+  tooltip.endermanoverhaul.hood:
+    label: Enderman Overhaul
+    alert: false
+  explosiveenhancement.title:
+    label: Explosive Enhancement
+    alert: false
+  explosiveenhancement.yoffset:
+    label: Explosive Enhancement
+    alert: false
+  gui.combatroll.hud:
+    label: Combat Roll
+    alert: false
+  combatroll.mod_name:
+    label: Combat Roll
+    alert: false
+  screen.inmisaddon.backpack_screen:
+    label: InmisAddon
+    alert: false
+  block.grassoverhaul.grass_slab:
+    label: Grass Overhaul
+    alert: false
+  itemGroup.grassoverhaul.tabsod:
+    label: Grass Overhaul
+    alert: false
+  dynamiclights.midnightconfig.info:
+    label: Dynamic Lights
+    alert: false
+  icon.up:
+    label: Obscure API
+    alert: false
+  icon.exp:
+    label: Obscure API
+    alert: false
+  entity.bosses_of_mass_destruction.lich:
+    label: Bosses of Mass Destruction
+    alert: false
+  entity.bosses_of_mass_destruction.comet:
+    label: Bosses of Mass Destruction
+    alert: false
+  fwaystones.cost.xp:
+    label: Wraith Waystones
+    alert: false
+  fwaystones.cost.free:
+    label: Wraith Waystones
+    alert: false
+  block.fastpaintings.painting:
+    label: Fast Paintings
+    alert: false
+  caelus.fallFlying:
+    label: Caelus API
+    alert: false
+  caelus.networking.failed:
+    label: Caelus API
+    alert: false
+  darkLoadingScreen.config.title:
+    label: Dark Loading Screen
+    alert: false
+  darkLoadingScreen.config.entry.bar:
+    label: Dark Loading Screen
+    alert: false
+  ukulib.position:
+    label: ukulib
+    alert: false
+  ukulib.config.title:
+    label: ukulib
+    alert: false
+  info.captain_spawn:
+    label: Aquamirae
+    alert: false
+  item.aquamirae.fin:
+    label: Aquamirae
+    alert: false
+  jer.of:
+    label: Just Enough Resources (JER)
+    alert: false
+  jer.any:
+    label: Just Enough Resources (JER)
+    alert: false
+  message.camerautils.zoom:
+    label: Camera Utils
+    alert: false
+  emotecraft.menu:
+    label: Emotecraft
+    alert: false
+  emotecraft.sure:
+    label: Emotecraft
+    alert: false
+  bcc.gui.tooltip.compatible_server:
+    label: Better Compatibility Checker
+    alert: false
+  bcc.gui.tooltip.incompatible_server:
+    label: Better Compatibility Checker
+    alert: false
+  xaeroplus.gui.off:
+    label: XaeroPlus
+    alert: false
+  death.attack.dorcel:
+    label: Regions Unexplored
+    alert: false
+  subtitles.alpha_hurt:
+    label: Regions Unexplored
+    alert: false
+  config.sss.title:
+    label: From The Fog
+    alert: false
+  sign.type1.line1:
+    label: From The Fog
+    alert: false
+  arl.misc.shift_for_info:
+    label: AutoRegLib
+    alert: false
+  arl.misc.right_click_add:
+    label: AutoRegLib
+    alert: false
+  container.imbue:
+    label: Illager Invasion
+    alert: false
+  container.imbue.invalidItem:
+    label: Illager Invasion
+    alert: false
+  ui.inmis.backpack:
+    label: Inmis
+    alert: false
+  item.inmis.ender_pouch:
+    label: Inmis
+    alert: false
+  key.midnightcontrols.ring:
+    label: MidnightControls
+    alert: false
+  midnightcontrols.button.a:
+    label: MidnightControls
+    alert: false
+  tag.item.c.waxes:
+    label: The Bumblezone - Fabric
+    alert: false
+  tag.item.c.pollens:
+    label: The Bumblezone - Fabric
+    alert: false
+  base.viafabricplus.on:
+    label: ViaFabricPlus
+    alert: true
+  base.viafabricplus.off:
+    label: ViaFabricPlus
+    alert: true
+  tip.tipsmod.west.text:
+    label: Tips
+    alert: false
+  unique.dlc.bypass.misc.nameprotect:
+    label: UniqueDLC
+    alert: true
+    method: BOTH
+  tipsmod.title.default:
+    label: Tips
+    alert: false
+  item.farmersknives.ruby_knife:
+    label: Farmer's Knives Fabric
+    alert: false
+  itemGroup.farmersknives.group:
+    label: Farmer's Knives Fabric
+    alert: false
+  bettergrass.title:
+    label: BetterGrassify
+    alert: false
+  bettergrass.betterSnow:
+    label: BetterGrassify
+    alert: false
+  particle_core.particle_core_config.ALL:
+    label: Particle Core
+    alert: false
+  particle_core.particle_core_config.NONE:
+    label: Particle Core
+    alert: false
+  immersive_melodies.help:
+    label: Immersive Melodies
+    alert: false
+  immersive_melodies.play:
+    label: Immersive Melodies
+    alert: false
+  name.hugman:
+    label: Promenade
+    alert: false
+  item.promenade.duck:
+    label: Promenade
+    alert: false
+  text.autoconfig.yungsmenutweaks-fabric-1_21.title:
+    label: YUNG's Menu Tweaks
+    alert: false
+  text.autoconfig.yungsmenutweaks-fabric-1_21.option.yungsMenuTweaks.backgroundTexture:
+    label: YUNG's Menu Tweaks
+    alert: false
+  weaponmaster_ydm.screen:
+    label: YDM's Weapon Master
+    alert: false
+  weaponmaster_ydm.screen2:
+    label: YDM's Weapon Master
+    alert: false
+  reacharound.config:
+    label: Reacharound
+    alert: false
+  reacharound.config.options:
+    label: Reacharound
+    alert: false
+  gamerule.doSeasonCycle:
+    label: Serene Seasons
+    alert: false
+  desc.sereneseasons.autumn:
+    label: Serene Seasons
+    alert: false
+  sdrp.logo:
+    label: Simple Rich Discord Presence
+    alert: false
+  sdrp.mining:
+    label: Simple Rich Discord Presence
+    alert: false
+  message.dummmmmmy.dps:
+    label: MmmMmmMmmMmm
+    alert: false
+  message.dummmmmmy.hps:
+    label: MmmMmmMmmMmm
+    alert: false
+  treechop.gui.big_on:
+    label: HT's TreeChop
+    alert: false
+  treechop.gui.big_off:
+    label: HT's TreeChop
+    alert: false
+  block.yigd.grave:
+    label: You're in Grave Danger
+    alert: false
+  button.yigd.gui.rob:
+    label: You're in Grave Danger
+    alert: false
+  amecs.toggled.on:
+    label: Amecs
+    alert: false
+  amecs.toggled.off:
+    label: Amecs
+    alert: false
+  fadeless.midnightconfig.title:
+    label: Fadeless
+    alert: false
+  fadeless.midnightconfig.chatFade:
+    label: Fadeless
+    alert: false
+  jadeaddons.pair:
+    label: Jade Addons (Fabric)
+    alert: false
+  jadeaddons.lootr.decay:
+    label: Jade Addons (Fabric)
+    alert: false
+  gui.ae2.No:
+    label: Applied Energistics 2
+    alert: false
+  gui.ae2.Of:
+    label: Applied Energistics 2
+    alert: false
+  itemGroup.ends_delight:
+    label: End's Delight
+    alert: false
+  block.ends_delight.end_stove:
+    label: End's Delight
+    alert: false
+  spell.tooltip.ammo:
+    label: Spell Engine
+    alert: false
+  spell.group.primary:
+    label: Spell Engine
+    alert: false
+  effect.spell_power.air:
+    label: Spell Power Attributes
+    alert: false
+  effect.spell_power.fire:
+    label: Spell Power Attributes
+    alert: false
+  key.wi_zoom.zoom:
+    label: WI Zoom
+    alert: false
+  text.autoconfig.libz.title:
+    label: LibZ
+    alert: false
+  text.autoconfig.libz.option.syncConfig:
+    label: LibZ
+    alert: false
+  itemGroup.valkyrienSkies:
+    label: Valkyrien Skies
+    alert: false
+  tooltip.valkyrienskies.mass:
+    label: Valkyrien Skies
+    alert: false
+  pv.activation.parent:
+    label: Plasmo Voice
+    alert: false
+  gui.plasmovoice.title:
+    label: Plasmo Voice
+    alert: false
+  text.exordium.title:
+    label: Exordium
+    alert: false
+  text.exordium.pollRate:
+    label: Exordium
+    alert: false
+  sodium.extras.options.fog.desc:
+    label: Sodium Extras
+    alert: false
+  zombieawareness.subtitle.alert:
+    label: Zombie Awareness
+    alert: false
+  zombieawareness.subtitle.target:
+    label: Zombie Awareness
+    alert: false
+  rechiseled.item_group:
+    label: Rechiseled
+    alert: false
+  rechiseled.item.chisel:
+    label: Rechiseled
+    alert: false
+  text.autoconfig.talkbubbles.title:
+    label: TalkBubbles
+    alert: false
+  text.autoconfig.talkbubbles.option.chatTime:
+    label: TalkBubbles
+    alert: false
+  justzoom.options:
+    label: Just Zoom
+    alert: false
+  justzoom.keybinds.category:
+    label: Just Zoom
+    alert: false
+  entity.connectiblechains.chain_knot:
+    label: Connectible Chains Fabric
+    alert: false
+  text.autoconfig.connectiblechains.title:
+    label: Connectible Chains Fabric
+    alert: false
+  elytratrims.config:
+    label: Elytra Trims
+    alert: false
+  elytratrims.item.glow:
+    label: Elytra Trims
+    alert: false
+  aether.loot:
+    label: The Aether
+    alert: false
+  entity.aether.moa:
+    label: The Aether
+    alert: false
+  tag.c.nuggets.steel:
+    label: Create Big Cannons
+    alert: false
+  tag.c.steel_nuggets:
+    label: Create Big Cannons
+    alert: false
+  block.voidz.void:
+    label: VoidZ
+    alert: false
+  death.attack.void:
+    label: VoidZ
+    alert: false
+  translation.justenoughbreeding.tamed:
+    label: Just Enough Breeding (JEBr)
+    alert: false
+  translation.justenoughbreeding.taming:
+    label: Just Enough Breeding (JEBr)
+    alert: false
+  itemGroup.mcwfences:
+    label: Macaw's Fences and Walls
+    alert: false
+  death.attack.wired_fence:
+    label: Macaw's Fences and Walls
+    alert: false
+  item.ironfurnaces.gui:
+    label: Iron Furnaces
+    alert: false
+  version:
+    label: Let's Do HerbalBrews
+    alert: false
+  translated_by:
+    label: Let's Do HerbalBrews
+    alert: false
+  descriptions.client.clickgui:
+    label: ThunderHack
+    alert: true
+    method: BOTH
+  text.e4mc_minecraft.error:
+    label: E4mc
+    alert: false
+  text.e4mc_minecraft.clickToStop:
+    label: E4mc
+    alert: false
+  betterclouds.config.hide:
+    label: Better Clouds
+    alert: false
+  betterclouds.config.show:
+    label: Better Clouds
+    alert: false
+  error.yes_steve_model.oom:
+    label: Yes Steve Model
+    alert: false
+  gui.yes_steve_model.close:
+    label: Yes Steve Model
+    alert: false
+  text.autoconfig.immersive-thunder.title:
+    label: ImmersiveThunder
+    alert: false
+  text.autoconfig.immersive-thunder.option.impactSound:
+    label: ImmersiveThunder
+    alert: false
+  recipe.assembly.energising:
+    label: 'Create: New Age'
+    alert: false
+  block.create_new_age.corium:
+    label: 'Create: New Age'
+    alert: false
+  axe_swing.sub:
+    label: L_Ender's Cataclysm
+    alert: false
+  crab_bite.sub:
+    label: L_Ender's Cataclysm
+    alert: false
+  Box:
+    label: Pixelmon
+    alert: false
+  Fridge:
+    label: Pixelmon
+    alert: false
+  category.noxesium:
+    label: Noxesium
+    alert: false
+  debug.fps_overlay:
+    label: Noxesium
+    alert: false
+  options.sodiumoptionsmodcompat.general:
+    label: Sodium Options Mod Compat
+    alert: false
+  options.sodiumoptionsmodcompat.etf.misc:
+    label: Sodium Options Mod Compat
+    alert: false
+  nicer_skies.menu.back:
+    label: Nicer Skies
+    alert: false
+  nicer_skies.menu.apply:
+    label: Nicer Skies
+    alert: false
+  fullbrightnesstoggle.key.togglebrightness:
+    label: Full Brightness Toggle
+    alert: true
+  category.zergatul.cheatutils:
+    label: CheatUtils
+    alert: true
+  screen.debug.menuType:
+    label: Mindful Darkness
+    alert: false
+  screen.debug.identifier:
+    label: Mindful Darkness
+    alert: false
+  key.trade_cycling.cycle_trades:
+    label: Trade Cycling
+    alert: false
+  tooltip.trade_cycling.cycle_trades:
+    label: Trade Cycling
+    alert: false
+  key.do_a_barrel_roll.toggle_enabled:
+    label: Do a Barrel Roll
+    alert: false
+  tweakeroo.gui.button.config_gui.tweaks:
+    label: Tweakeroo
+    alert: true
+  key.healthindicators.renderingEnabled:
+    label: Health Indicators
+    alert: false
+  key.climbladdersfast.toggle:
+    label: Climb Ladders Fast
+    alert: false
+  config.torohealth.red:
+    label: ToroHealth Damage Indicators
+    alert: false
+  tweakermore.hotkeys.category.main:
+    label: TweakerMore
+    alert: true
+  inventorytabs.key.next_tab:
+    label: Inventory Tabs
+    alert: false
+  category.antitoolbreak:
+    label: Anti Tool Break
+    alert: false
+  xray.config.open:
+    label: X-Ray
+    alert: true
+  net.clayborn.accurateblockplacement.togglevanillaplacement:
+    label: Accurate Block Placement
+    alert: true
+  key.lumina.open_click_gui:
+    label: Lumina Client
+    alert: true
+  vivecraft.key.guiLeftClick:
+    label: Vivecraft
+    alert: true
+  elytrakey.chat.no_elytra:
+    label: ElytraKey
+    alert: true
+  key.itemswapper.itemswitcher:
+    label: ItemSwapper
+    alert: false
+  key.ecs.swap:
+    label: Elytra-Chestplate Swapper
+    alert: true
+  'Elytra-Chestplate Swapping':
+    label: Elytra-Chestplate Swapping
+    alert: true
+    mode: KEYBIND
+  key.elytraswapplus.swap:
+    label: ElytraSwapPlus
+    alert: true
+  key.autoclicker-rinf.toggleacf:
+    label: Autoclicker RinF
+    alert: true
+  text.autoconfig.steppy.title:
+    label: Steppy
+    alert: false
+  key.flighthelper.lockup:
+    label: FlightHelper
+    alert: false
+  key.hypnotic-client.open-click-gui:
+    label: Hypnotic Client
+    alert: true
+  key.entity-outliner.selector:
+    label: Entity Outliner
+    alert: true
+  key.mousewheelie.open_config_screen:
+    label: Mouse Wheelie
+    alert: false
+  key.healthbarplus.options:
+    label: Health Bar Plus
+    alert: false
+  modmenu.summaryTranslation.breakfree:
+    label: BreakFree
+    alert: false
+  vulkanmod.options.unknown:
+    label: VulkanMod
+    alert: false
+  end.marker:
+    label: Replay Mod
+    alert: false
+  clean-debug.midnightconfig.title:
+    label: CleanF3
+    alert: false
+  crosshair-tweaks.crosshair-tweaks:
+    label: CrosshairTweaks
+    alert: false
+  text.autoconfig.draggable_lists.title:
+    label: DraggableLists
+    alert: false
+  key.durabilityguard.toggle:
+    label: DurabilityGuard
+    alert: false
+  "organizableplayscreens:options.title":
+    label: Folders!
+    alert: false
+  commands.config.noconfig:
+    label: ForgeConfigAPIPort
+    alert: false
+  palladium.config.page.shader:
+    label: Palladium
+    alert: false
+  toadconfig.title:
+    label: ToadLib
+    alert: false
+  gui.viewserverresources.confirmScreen:
+    label: ViewServerResources
+    alert: false
+  quark.gui.button.sort:
+    label: Quark
+    alert: false
+  config.ktnilcks.base.modname:
+    label: ItemLocks
+    alert: false

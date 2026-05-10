@@ -1,0 +1,35 @@
+# MarisSpoof configuration
+
+# General behavior
+check-on-join: true
+delay-seconds: 1
+debug: false
+opsec-detector: true
+
+# Virtual sign probe timing
+sign-max-attempts: 2
+sign-response-timeout-ticks: 12
+sign-retry-delay-ticks: 4
+close-delay-ticks: 0
+
+# Punishment behavior
+# -1 = alert only, no kick or ban
+#  0 = run ban command immediately on punishable detection
+#  2 = kick twice, third detection runs ban command and resets the counter
+warning-kick-amount: 2
+punish-command: "tempban %player% 15m using prohibited mods"
+
+# ClientSpoofer guard
+clientspoofer:
+  strict-vanilla-guard: true
+
+# Database storage for punishment attempts
+database:
+  type: sqlite
+  sqlite-file: marisspoof.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: marisspoof
+    username: root
+    password: ""

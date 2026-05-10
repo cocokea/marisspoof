@@ -1,0 +1,36 @@
+name: MarisSpoof
+version: '${version}'
+main: me.maris.marisspoof.MarisSpoofPlugin
+api-version: '1.20'
+description: "Detect client mod language keys through virtual sign/anvil probes"
+author: "Maris"
+folia-supported: true
+softdepend:
+  - ViaVersion
+  - ViaBackwards
+  - floodgate
+  - Geyser-Spigot
+libraries:
+  - com.zaxxer:HikariCP:7.0.2
+  - org.xerial:sqlite-jdbc:3.53.0.0
+  - com.mysql:mysql-connector-j:9.7.0
+
+commands:
+  marisspoof:
+    description: Main command for MarisSpoof
+    usage: /marisspoof <alerts|check|reload|translate> [player] [key]
+    permission: marisspoof.command.use
+
+permissions:
+  marisspoof.command.use:
+    default: op
+  marisspoof.command.check:
+    default: op
+  marisspoof.command.reload:
+    default: op
+  marisspoof.command.alerts:
+    default: op
+  marisspoof.command.translate:
+    default: op
+  marisspoof.alerts:
+    default: op
