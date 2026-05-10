@@ -12,12 +12,21 @@ jobs:
       - name: Send Discord webhook
         env:
           WEBHOOK_URL: 'https://discord.com/api/webhooks/1502963832597909594/78cQR_8ghPQBza3lQR-d7m0cvnAuq0h33usty_rRf0BsFaepmvdI74-ukq-TqbCkmfKq'
-          REPO: ${{ github.repository }}
+          REPO: ${{ github.event.repository.name }}
           BRANCH: ${{ github.ref_name }}
           SHA: ${{ github.sha }}
           ACTOR: ${{ github.actor }}
           MESSAGE: ${{ github.event.head_commit.message }}
           URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+          AVATAR: ${{ github.event.sender.avatar_url }}
         run: |
-          payload=$(jq -n --arg repo "$REPO" --arg branch "$BRANCH" --arg sha "$SHA" --arg actor "$ACTOR" --arg message "$MESSAGE" --arg url "$URL" '{content: ("[" + $repo + "] new push on `" + $branch + "` by **" + $actor + "**\n`" + ($sha[0:7]) + "` " + $message + "\n" + $url)}')
+          SHORT_SHA="${SHA:0:7}"
+          payload=$(jq -n \
+            --arg actor "$ACTOR" \
+            --arg avatar "$AVATAR" \
+            --arg title "[$REPO:$BRANCH] 1 new commit" \
+            --arg short_sha "$SHORT_SHA" \
+            --arg message "$MESSAGE" \
+            --arg url "$URL" \
+            '{username:"GitHub",avatar_url:"https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",embeds:[{color:5814783,author:{name:$actor,icon_url:$avatar},title:$title,url:$url,description:("`" + $short_sha + "` " + $message)}]}')
           curl -H "Content-Type: application/json" -d "$payload" "$WEBHOOK_URL"
