@@ -16,7 +16,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 public final class LicenseGate {
-    private static final String DEFAULT_BASE_URL = "http://mbasic8.pikamc.vn:25208";
+    private static final String FALLBACK_A = HiddenWire.a();
     private static final String LICENSE_FILE_NAME = "license.yml";
     private static final String LICENSE_TEMPLATE = "input-key: \"PUT YOUR KEY HERE\" # Enter your key here\n";
     private static final Pattern OK_PATTERN = Pattern.compile("\"ok\"\\s*:\\s*true");
@@ -24,8 +24,10 @@ public final class LicenseGate {
     private final HttpClient httpClient;
     private final RemoteEngineClient remoteEngineClient;
     private String verifiedKey = "";
+    private String verifiedChecksum = "";
     private String verifiedIpAddress = "127.0.0.1";
     private String verifiedBuyerName = "Unknown";
+    private String verifyState = "unknown";
 
     public LicenseGate(MarisSpoofPlugin plugin) {
         this.plugin = plugin;
@@ -50,17 +52,28 @@ public final class LicenseGate {
 
         String key = loadLicenseKey(licenseFile);
         if (key.isBlank() || key.equalsIgnoreCase("PUT YOUR KEY HERE")) {
+            this.verifyState = "missing_key";
+            this.plugin.getLogger().warning("License verification failed. reason=" + this.verifyState + " fingerprint=");
             this.plugin.getLogger().severe("Your key is incorrect or has expired.");
             return false;
         }
 
-        if (!verifyRemote(key)) {
+        String checksum = JarChecksum.compute(this.plugin);
+        if (checksum.isBlank()) {
+            this.verifyState = "checksum_unavailable";
+            this.plugin.getLogger().warning("License verification failed. reason=" + this.verifyState + " checksum=");
+            this.plugin.getLogger().severe("Your key is incorrect or has expired.");
+            return false;
+        }
+
+        if (!verifyRemote(key, checksum)) {
+            this.plugin.getLogger().warning("License verification failed. reason=" + this.verifyState + " checksum=" + checksum);
             this.plugin.getLogger().severe("Your key is incorrect or has expired.");
             return false;
         }
 
         this.verifiedKey = key;
-        this.plugin.getLogger().info("\u001B[32mVerified. You can now use the plugin's functionality.\u001B[0m");
+        this.verifiedChecksum = checksum;
         return true;
     }
 
@@ -76,7 +89,7 @@ public final class LicenseGate {
         if (this.verifiedKey.isBlank()) {
             return null;
         }
-        return this.remoteEngineClient.load(resolveBaseUrl(), this.verifiedKey, this.verifiedIpAddress);
+        return this.remoteEngineClient.load(resolveBaseUrl(), this.verifiedKey, this.verifiedIpAddress, this.verifiedChecksum);
     }
 
     public ProbeAnalyzer reloadProbeAnalyzer() {
@@ -101,10 +114,10 @@ public final class LicenseGate {
         return inputKey == null ? "" : inputKey.trim();
     }
 
-    private boolean verifyRemote(String key) {
+    private boolean verifyRemote(String key, String checksum) {
         this.verifiedIpAddress = resolveServerAddress();
-        String url = resolveBaseUrl() + "/api/license/verify";
-        String payload = "{\"plugin\":\"MarisSpoof\",\"key\":\"" + escapeJson(key) + "\"}";
+        String url = resolveBaseUrl() + HiddenWire.b();
+        String payload = "{\"plugin\":\"MarisSpoof\",\"key\":\"" + escapeJson(key) + "\",\"checksum\":\"" + escapeJson(checksum) + "\"}";
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))
                 .timeout(Duration.ofSeconds(8))
@@ -118,6 +131,7 @@ public final class LicenseGate {
             if (response.statusCode() >= 200 && response.statusCode() < 300) {
                 String body = response.body();
                 if (OK_PATTERN.matcher(body).find()) {
+                    this.verifyState = "ok";
                     String buyerName = extractJsonString(body, "buyerName");
                     if (buyerName != null && !buyerName.isBlank()) {
                         this.verifiedBuyerName = buyerName;
@@ -129,28 +143,35 @@ public final class LicenseGate {
                     }
                     return true;
                 }
+                String reason = extractJsonString(body, "reason");
+                this.verifyState = reason == null || reason.isBlank() ? "http_" + response.statusCode() : reason;
+                return false;
             }
+            String reason = extractJsonString(response.body(), "reason");
+            this.verifyState = reason == null || reason.isBlank() ? "http_" + response.statusCode() : reason;
             return false;
         } catch (InterruptedException exception) {
             Thread.currentThread().interrupt();
+            this.verifyState = "interrupted";
             return false;
         } catch (IOException exception) {
+            this.verifyState = "io_" + exception.getClass().getSimpleName();
             return false;
         }
     }
 
     String resolveBaseUrl() {
-        String env = System.getenv("MARIS_LICENSE_URL");
+        String env = System.getenv(HiddenWire.e());
         if (env != null && !env.isBlank()) {
             return env.trim();
         }
-        return DEFAULT_BASE_URL;
+        return FALLBACK_A;
     }
 
     String resolveServerAddress() {
         try {
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create("https://api.ipify.org"))
+                    .uri(URI.create(HiddenWire.d()))
                     .timeout(Duration.ofSeconds(5))
                     .GET()
                     .build();
@@ -215,3 +236,5 @@ public final class LicenseGate {
         return null;
     }
 }
+
+

@@ -12,13 +12,49 @@ public final class BundledDataFiles {
             "IyBNYXJpc1Nwb29mIGNvbmZpZ3VyYXRpb24KCiMgR2VuZXJhbCBiZWhhdmlvcgpjaGVjay1vbi1qb2luOiB0cnVlCmRlbGF5LXNlY29uZHM6IDEKZGVidWc6IGZhbHNlCm9wc2VjLWRldGVjdG9yOiB0cnVlCgojIFZpcnR1YWwgc2lnbiBwcm9iZSB0aW1pbmcKc2lnbi1tYXgtYXR0ZW1wdHM6IDIKc2lnbi1yZXNwb25zZS10aW1lb3V0LXRpY2tzOiAxMgpzaWduLXJldHJ5LWRlbGF5LXRpY2tzOiA0CmNsb3NlLWRlbGF5LXRpY2tzOiAwCgojIFB1bmlzaG1lbnQgYmVoYXZpb3IKIyAtMSA9IGFsZXJ0IG9ubHksIG5vIGtpY2sgb3IgYmFuCiMgIDAgPSBydW4gYmFuIGNvbW1hbmQgaW1tZWRpYXRlbHkgb24gcHVuaXNoYWJsZSBkZXRlY3Rpb24KIyAgMiA9IGtpY2sgdHdpY2UsIHRoaXJkIGRldGVjdGlvbiBydW5zIGJhbiBjb21tYW5kIGFuZCByZXNldHMgdGhlIGNvdW50ZXIKd2FybmluZy1raWNrLWFtb3VudDogMgpwdW5pc2gtY29tbWFuZDogInRlbXBiYW4gJXBsYXllciUgMTVtIHVzaW5nIHByb2hpYml0ZWQgbW9kcyIKCiMgQ2xpZW50U3Bvb2ZlciBndWFyZApjbGllbnRzcG9vZmVyOgogIHN0cmljdC12YW5pbGxhLWd1YXJkOiB0cnVlCgojIERhdGFiYXNlIHN0b3JhZ2UgZm9yIHB1bmlzaG1lbnQgYXR0ZW1wdHMKZGF0YWJhc2U6CiAgdHlwZTogc3FsaXRlCiAgc3FsaXRlLWZpbGU6IG1hcmlzc3Bvb2YuZGIKICBteXNxbDoKICAgIGhvc3Q6IGxvY2FsaG9zdAogICAgcG9ydDogMzMwNgogICAgZGF0YWJhc2U6IG1hcmlzc3Bvb2YKICAgIHVzZXJuYW1lOiByb290CiAgICBwYXNzd29yZDogIiIK"
     );
 
-    private static final String MESSAGE_YML = decode(
-            "cHJlZml4OiAiJiNGRkQ5MDDhtI3htI/htIXhtITKnOG0h+G0hOG0i+G0h8qAICY3wrsgIgptb2RzLWFsZXJ0LWxpbmU6ICIlcHJlZml4JSYjRkZEOTAwJXBsYXllciUgJjdzdXNwZWN0ZWQgb2YgdXNpbmcgbW9kczogJiMwMDk4RkYlbW9kcyUiCmJyYW5kLWFsZXJ0LWxpbmU6ICIlcHJlZml4JSYjRkZEOTAwJXBsYXllciUgJjdoYXMgam9pbmVkIGFuZCB1c2VkICYjMDBGRjgzJWJyYW5kcyUgJjdmb3IgdmVyc2lvbiAmIzAwRkY4MyV2ZXJzaW9uJSIKbm8tbW9kcy1mb3VuZDogIiVwcmVmaXglJiNGRkQ5MDAlcGxheWVyJSAmN2hhcyBubyBkZXRlY3RlZCBtb2RzLiIKcmVsb2FkZWQ6ICIlcHJlZml4JSZhUGx1Z2luIHJlbG9hZGVkLiIKcGxheWVyLW5vdC1mb3VuZDogIiVwcmVmaXglJmNQbGF5ZXIgbm90IGZvdW5kLiIKbm8tcGVybWlzc2lvbjogIiVwcmVmaXglJmNZb3UgZG8gbm90IGhhdmUgcGVybWlzc2lvbi4iCmFsZXJ0cy1kaXNhYmxlZDogIiY3WW91IGhhdmUgZGlzYWJsZWQgbW9kY2hlY2tlciBhbGVydHMuIgphbGVydHMtZW5hYmxlZDogIiY3WW91IGhhdmUgZW5hYmxlIG1vZGNoZWNrZXIgYWxlcnRzLiIKdHJhbnNsYXRlLXNlbnQ6ICImN1lvdSBoYXZlIHNlbnQgdHJhbnNsYXRhYmxlIGtleXMgdG8gJiNGQ0ZGMDAlcGxheWVyJSIK"
-    );
+    private static final String MESSAGE_YML = """
+            prefix: "&#FFD900modchecker &7» "
+            mods-alert-line: "%prefix%&#FFD900%player% &7suspected of using mods: &#0098FF%mods%"
+            brand-alert-line: "%prefix%&#FFD900%player% &7has joined and used &#00FF83%brands% &7for version &#00FF83%version%"
+            brand-spoof-alert-line: "%prefix%&#FFD900%player% &7may be spoofing client brand &#00FF83%brand% &7(%reason%)"
+            unauthorized-mod-kick: |-
+              &#FF0000Unauthorized mod detected
+
+              &fDetected mod: &7%labels%
+
+              &fPlease remove the mod before joining the server.
+
+              &7Contact support at
+              &#008DFFdiscord.gg/example
+            opsec-kick: "&fPlease delete &#FCFF00Opsec &fbefore joining the server."
+            clientspoofer-kick: "&fPlease delete &#FFD900ClientSpoofer &fbefore accessing the server."
+            no-mods-found: "%prefix%&#FFD900%player% &7has no detected mods."
+            reloaded: "%prefix%&aPlugin reloaded."
+            player-not-found: "%prefix%&cPlayer not found."
+            no-permission: "%prefix%&cYou do not have permission."
+            alerts-disabled: "&7You have disabled modchecker alerts."
+            alerts-enabled: "&7You have enabled modchecker alerts."
+            translate-sent: "&7You have sent translatable keys to &#FCFF00%player%"
+            """;
 
     private static final String SOUNDS_YML = decode(
             "IyBNYXJpc1Nwb29mIHNvdW5kcwojIFVzZSBCdWtraXQgc291bmQgZW51bSBuYW1lcywgZm9yIGV4YW1wbGUgQkxPQ0tfTk9URV9CTE9DS19CRUxMLgoKYWxlcnQ6IEJMT0NLX05PVEVfQkxPQ0tfQkVMTAphbGVydHMtZW5hYmxlZDogQkxPQ0tfQkVBQ09OX0FDVElWQVRFCmFsZXJ0cy1kaXNhYmxlZDogQkxPQ0tfQkVBQ09OX0RFQUNUSVZBVEUKdHJhbnNsYXRlLXNlbnQ6IEJMT0NLX05PVEVfQkxPQ0tfQ09XX0JFTEwKbm8tbW9kcy1mb3VuZDogRU5USVRZX1ZJTExBR0VSX05PCg=="
     );
+
+    private static final String WEBHOOKS_YML = """
+            discord:
+              enabled: false
+              url: ""
+              username: "MarisSpoof"
+              avatar-url: ""
+              embed:
+                title: "MarisSpoof Detection"
+                description: "%player% triggered %type%."
+                footer: "MarisSpoof"
+                color: 16766720
+                show-version: true
+                show-brand: true
+            """;
 
     private static final String TRANS_KEYS_YML = decode(
             "bW9kczoKICBrZXkubWV0ZW9yLWNsaWVudC5vcGVuLWd1aToKICAgIGxhYmVsOiBNZXRlb3IgQ2xpZW50CiAgICBhbGVydDogdHJ1ZQogICAgbWV0aG9kOiBCT1RICiAgaXRlbS5tZXRlb3JwbHVzLmxvZ286CiAgICBsYWJlbDogTWV0ZW9yIFBsdXMKICAgIGFsZXJ0OiB0cnVlCiAgaXRlbS5tZXRlb3JwbHVzLmxvZ29fbW9kczoKICAgIGxhYmVsOiBNZXRlb3IgUGx1cwogICAgYWxlcnQ6IHRydWUKICBrZXkud3Vyc3Quem9vbToKICAgIGxhYmVsOiBXdXJzdAogICAgYWxlcnQ6IHRydWUKICAgIG1vZGU6IEtFWUJJTkQKICBrZXkueHluaXMuZ3VpOgogICAgbGFiZWw6IFh5bmlzCiAgICBhbGVydDogdHJ1ZQogICAgbW9kZTogS0VZQklORAogIGtleS5raWxsYXVyYToKICAgIGxhYmVsOiBLaWxsYXVyYSAoZ2VuZXJpYyBjaGVhdCkKICAgIGFsZXJ0OiB0cnVlCiAgbGlxdWlkYm91bmNlLmdlbmVyaWMuZW5hYmxlZDoKICAgIGxhYmVsOiBMaXF1aWRCb3VuY2UKICAgIGFsZXJ0OiB0cnVlCiAgeHJheS5jb25maWcudG9nZ2xlOgogICAgbGFiZWw6IFgtUmF5CiAgICBhbGVydDogdHJ1ZQogIHgxMy5tb2QueHJheToKICAgIGxhYmVsOiBYLVJheSAoWDEzKQogICAgYWxlcnQ6IHRydWUKICBrZXkuY2F0ZWdvcnkubWFjZV9hdHRhY2tfYXNzaXN0YW5jZToKICAgIGxhYmVsOiBNYWNlIEF0dGFjayBBc3Npc3RhbmNlCiAgICBhbGVydDogdHJ1ZQogIGluZm8ud29ybGRTZWVkczoKICAgIGxhYmVsOiBTZWVkQ3JhY2tlcgogICAgYWxlcnQ6IHRydWUKICBvcHNlYy5jb25maWcudGl0bGU6CiAgICBsYWJlbDogT3BTZWMKICAgIGFsZXJ0OiB0cnVlCiAga2V5LmZyZWVjYW0udG9nZ2xlOgogICAgbGFiZWw6IEZyZWVjYW0KICAgIGFsZXJ0OiB0cnVlCiAga2V5LnplcmdhdHVsLmZyZWVjYW0udG9nZ2xlOgogICAgbGFiZWw6IFplcmdhdHVsIEZyZWVjYW0KICAgIGFsZXJ0OiB0cnVlCiAga2V5LmNhbWVyYXV0aWxzLnpvb206CiAgICBsYWJlbDogQ2FtZXJhIFV0aWxzICh6b29tL2ZyZWVjYW0pCiAgICBhbGVydDogdHJ1ZQogIGJhcml0b25lLm92ZXJsYXkuY2FuY2VsOgogICAgbGFiZWw6IEJhcml0b25lCiAgICBhbGVydDogdHJ1ZQogIHNjaGVtYXRpYy5rZXkudG9nZ2xlOgogICAgbGFiZWw6IFNjaGVtYXRpYyBQcmludGVyCiAgICBhbGVydDogdHJ1ZQogIHhyYXkuc2luZ2xlLmNhbmNlbDoKICAgIGxhYmVsOiBBZHZhbmNlZFhSYXkKICAgIGFsZXJ0OiB0cnVlCiAga2V5LmZseW1vZC50b2dnbGU6CiAgICBsYWJlbDogRmx5TW9kCiAgICBhbGVydDogdHJ1ZQogIGtleS5zdGVwdXAudG9nZ2xlOgogICAgbGFiZWw6IFN0ZXBVcAogICAgYWxlcnQ6IHRydWUKICBrZXkuY3Jhd2w6CiAgICBsYWJlbDogQ3Jhd2wgKDEtYmxvY2sgc25lYWspCiAgICBhbGVydDogdHJ1ZQogIGtleS5wcmVjaXNlYmxvY2twbGFjaW5nLnRvZ2dsZV9lbmFibGVkOgogICAgbGFiZWw6IFByZWNpc2UgQmxvY2sgUGxhY2luZwogICAgYWxlcnQ6IHRydWUKICBrZXkuYXV0b3N3aXRjaC50b2dnbGU6CiAgICBsYWJlbDogQXV0b1N3aXRjaAogICAgYWxlcnQ6IHRydWUKICBrZXkuYXV0b2F0dGFjay5hZmtBdHRhY2s6CiAgICBsYWJlbDogQXV0b0F0dGFjawogICAgYWxlcnQ6IHRydWUKICBrZXkuYXV0b3Rvb2xzLmdldF90b29sOgogICAgbGFiZWw6IEF1dG9Ub29scwogICAgYWxlcnQ6IHRydWUKICBrZXkuY2hlc3Rlc3AudG9nZ2xlOgogICAgbGFiZWw6IENoZXN0RVNQCiAgICBhbGVydDogdHJ1ZQogIGtleS5wbGF5ZXJoaWdobGlnaHRlci50b2dnbGU6CiAgICBsYWJlbDogUGxheWVyIEhpZ2hsaWdodGVyCiAgICBhbGVydDogdHJ1ZQogIGtleS5zbG90c3dhcC5zd2FwOgogICAgbGFiZWw6IFNsb3RTd2FwCiAgICBhbGVydDogdHJ1ZQogIGtleS52ZWtxdWlja3R1cm4ucXVpY2t0dXJuOgogICAgbGFiZWw6IFF1aWNrVHVybgogICAgYWxlcnQ6IHRydWUKICBrZXkuaW52bW92ZS5tb2R1bGVzOgogICAgbGFiZWw6IEludk1vdmUgKG1vdmUtaW4tR1VJKQogICAgYWxlcnQ6IHRydWUKICBrZXliaW5kLmludm1vdmUudG9nZ2xlTW92ZToKICAgIGxhYmVsOiBJbnZNb3ZlIChtb3ZlLWluLUdVSSkKICAgIGFsZXJ0OiB0cnVlCiAgdGV4dC5rZWVwdGhhdGludmVudG9yeW9wZW4uc2V0dGluZ3M6CiAgICBsYWJlbDogS2VlcFRoYXRJbnZlbnRvcnlPcGVuIChtb3ZlLWluLUdVSSkKICAgIGFsZXJ0OiB0cnVlCiAgb3B0aW9ucy5rZWVwdGhhdGludmVudG9yeW9wZW4uZW5hYmxlZDoKICAgIGxhYmVsOiBLZWVwVGhhdEludmVudG9yeU9wZW4gKG1vdmUtaW4tR1VJKQogICAgYWxlcnQ6IHRydWUKICB0ZXh0LmRoby5jb25maWcuc2NyZWVuOgogICAgbGFiZWw6IERva2tvJ3MgSG90YmFyIE9wdGltaXplcgogICAgYWxlcnQ6IHRydWUKICBrZXkubm9kZWxheW1vZC5jYXRlZ29yeToKICAgIGxhYmVsOiBObyBEZWxheSBNb2QKICAgIGFsZXJ0OiB0cnVlCiAgY29tLmthZGFseXN0Lm5vanVtcGRlbGF5LnRvZ2dsZU1vZDoKICAgIGxhYmVsOiBObyBKdW1wIERlbGF5CiAgICBhbGVydDogdHJ1ZQogIHBpbmdieXBhc3Mua2V5Lm9wZW46CiAgICBsYWJlbDogUGluZ0J5cGFzcwogICAgYWxlcnQ6IHRydWUKICB0bnRoLmtleS50b2dnbGU6CiAgICBsYWJlbDogVE5USGVscGVyCiAgICBhbGVy",
@@ -48,6 +84,7 @@ public final class BundledDataFiles {
             Map.entry("config.yml", CONFIG_YML),
             Map.entry("message.yml", MESSAGE_YML),
             Map.entry("sounds.yml", SOUNDS_YML),
+            Map.entry("webhooks.yml", WEBHOOKS_YML),
             Map.entry("modules/translatable-keys.yml", TRANS_KEYS_YML)
     );
 

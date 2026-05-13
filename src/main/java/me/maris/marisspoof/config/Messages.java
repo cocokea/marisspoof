@@ -10,6 +10,10 @@ public record Messages(
         String prefix,
         String modsAlertLine,
         String brandAlertLine,
+        String brandSpoofAlertLine,
+        String unauthorizedModKick,
+        String opsecKick,
+        String clientSpooferKick,
         String noModsFound,
         String reloaded,
         String playerNotFound,
@@ -18,7 +22,7 @@ public record Messages(
         String alertsEnabled,
         String translateSent
 ) {
-    private static final String DEFAULT_PREFIX = "&#FFD900ᴍᴏᴅᴄʜᴇᴄᴋᴇʀ &7» ";
+    private static final String DEFAULT_PREFIX = "&#FFD900modchecker &7» ";
     private static final LegacyComponentSerializer LEGACY_SERIALIZER = LegacyComponentSerializer.builder()
             .character('&')
             .hexColors()
@@ -33,12 +37,24 @@ public record Messages(
                 prefix,
                 yaml.getString("mods-alert-line", prefix + "&#FFD900%player% &7suspected of using mods: &#0098FF%mods%"),
                 yaml.getString("brand-alert-line", prefix + "&#FFD900%player% &7has joined and used &#00FF83%brands% &7for version &#00FF83%version%"),
+                yaml.getString("brand-spoof-alert-line", prefix + "&#FFD900%player% &7may be spoofing client brand &#00FF83%brand% &7(%reason%)"),
+                yaml.getString("unauthorized-mod-kick", String.join("\n",
+                        "&#FF0000Unauthorized mod detected",
+                        "",
+                        "&fDetected mod: &7%labels%",
+                        "",
+                        "&fPlease remove the mod before joining the server.",
+                        "",
+                        "&7Contact support at",
+                        "&#008DFFdiscord.gg/example")),
+                yaml.getString("opsec-kick", "&fPlease delete &#FCFF00Opsec &fbefore joining the server."),
+                yaml.getString("clientspoofer-kick", "&fPlease delete &#FFD900ClientSpoofer &fbefore accessing the server."),
                 yaml.getString("no-mods-found", prefix + "&#FFD900%player% &7has no detected mods."),
                 yaml.getString("reloaded", prefix + "&aPlugin reloaded."),
                 yaml.getString("player-not-found", prefix + "&cPlayer not found."),
                 yaml.getString("no-permission", "%prefix%&cYou do not have permission."),
                 yaml.getString("alerts-disabled", "&7You have disabled modchecker alerts."),
-                yaml.getString("alerts-enabled", "&7You have enable modchecker alerts."),
+                yaml.getString("alerts-enabled", "&7You have enabled modchecker alerts."),
                 yaml.getString("translate-sent", "&7You have sent translatable keys to &#FCFF00%player%")
         );
     }

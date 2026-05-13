@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Consumer;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import me.maris.marisspoof.MarisSpoofPlugin;
@@ -47,17 +48,6 @@ public final class ProbeService {
     private static final int SIGN_LINE_COUNT = 4;
     private static final String OPSEC_TRANSLATION_SHIELD_LABEL = "OpSec / Key Translation Spoofer";
     private static final String CLIENT_SPOOFER_LABEL = "ClientSpoofer";
-    private static final String OPSEC_KICK_MESSAGE = "&fPlease delete &#FCFF00Opsec &fbefore joining the server.";
-    private static final String CLIENT_SPOOFER_KICK_MESSAGE = "&fPlease delete &#FFD900ClientSpoofer &fbefore accessing the server.";
-    private static final String UNAUTHORIZED_MOD_KICK_MESSAGE = String.join("\n",
-            "&#FF0000Unauthorized mod detected",
-            "",
-            "&fDetected mod: &7%labels%",
-            "",
-            "&fPlease remove the mod before joining the server.",
-            "",
-            "&7Contact support at",
-            "&#008DFFdiscord.gg/example");
     private static final LegacyComponentSerializer LEGACY_SERIALIZER = LegacyComponentSerializer.builder()
             .character('&')
             .hexColors()
@@ -84,18 +74,24 @@ public final class ProbeService {
     }
 
     public void checkOnJoin(Player player) {
-        if (!this.config.checkOnJoin()) {
+        if (!this.config.checkOnJoin() || shouldBypass(player)) {
             return;
         }
         long delayTicks = Math.max(0L, this.config.delaySeconds()) * 20L;
-        player.getScheduler().runDelayed(this.plugin, task -> beginCheck(player, null, true), null, delayTicks);
+        this.plugin.platformScheduler().runPlayerLater(player, delayTicks, new BeginJoinCheck(this, player));
     }
 
     public void check(CommandSender sender, Player target) {
+        if (shouldBypass(target)) {
+            return;
+        }
         beginCheck(target, sender, false);
     }
 
     public void checkKey(CommandSender sender, Player target, String key) {
+        if (shouldBypass(target)) {
+            return;
+        }
         String normalizedKey = key == null ? "" : key.trim();
         if (normalizedKey.isEmpty()) {
             return;
@@ -120,9 +116,9 @@ public final class ProbeService {
             debug("Skipped translatable probe for " + player.getName() + " because the remote analyzer is unavailable.");
             return;
         }
-        String token = randomToken();
+        String mark = randomToken();
         String baseline = this.config.baselineText();
-        CheckSession session = new CheckSession(player.getUniqueId(), alertMode, baseline, token, payload);
+        CheckSession session = new CheckSession(player.getUniqueId(), alertMode, baseline, mark, payload);
         this.sessions.put(player.getUniqueId(), session);
         this.signPacketInterceptor.inject(player);
         if (initiator != null) {
@@ -135,7 +131,7 @@ public final class ProbeService {
                 .map(definition -> definition.translationKey() + "=" + definition.method().name())
                 .toList());
         debug("Starting translatable probe for " + player.getName() + " with " + this.registry.definitions().size()
-                + " keys in 1 oversized raw-netty sign packet. baseline='" + baseline + "' token='" + token + "'");
+                + " keys in 1 oversized raw-netty sign packet. baseline='" + baseline + "' token='" + mark + "'");
         scheduleProbe(player, session);
     }
 
@@ -157,9 +153,9 @@ public final class ProbeService {
         if (session.payload().definitions().isEmpty()) {
             return;
         }
-        player.getScheduler().runDelayed(this.plugin, task -> sendSingleProbe(player, session), null, 1L);
+        this.plugin.platformScheduler().runPlayerLater(player, 1L, new SendSingleProbe(this, player, session));
         long finishDelay = Math.max((this.config.signResponseTimeoutTicks() * this.config.signMaxAttempts()) + 40L, 80L);
-        player.getScheduler().runDelayed(this.plugin, task -> completeIfPending(player), null, finishDelay);
+        this.plugin.platformScheduler().runPlayerLater(player, finishDelay, new CompletePendingProbe(this, player));
     }
 
     private void sendSingleProbe(Player player, CheckSession session) {
@@ -186,12 +182,12 @@ public final class ProbeService {
         if (session.activeSignPayloadCount() > 0 || session.pendingPingCount() > 0) {
             debug("Delaying probe finish for " + player.getName() + " because activeSignPayloads=" + session.activeSignPayloadCount()
                     + ", pendingPings=" + session.pendingPingCount());
-            player.getScheduler().runDelayed(this.plugin, task -> completeIfPending(player), null, 10L);
+            this.plugin.platformScheduler().runPlayerLater(player, 10L, new CompletePendingProbe(this, player));
             return;
         }
         if (!session.isComplete()) {
             debug("Delaying probe finish for " + player.getName() + " because the single sign response is not complete");
-            player.getScheduler().runDelayed(this.plugin, task -> completeIfPending(player), null, 10L);
+            this.plugin.platformScheduler().runPlayerLater(player, 10L, new CompletePendingProbe(this, player));
             return;
         }
         if (session.responseCount() == 0) {
@@ -240,6 +236,10 @@ public final class ProbeService {
         this.signPacketInterceptor.uninjectAll();
     }
 
+    private boolean shouldBypass(Player player) {
+        return player != null && player.hasPermission("marisspoof.bypass");
+    }
+
     public void handleSignResponse(Object packetPlayer, Vector3i position, String[] lines) {
         if (!(packetPlayer instanceof Player player)) {
             return;
@@ -259,6 +259,8 @@ public final class ProbeService {
         session.clearPings();
         session.clearExpiredSignPayloads();
         session.markFinished();
+        this.plugin.alertService().broadcastBrandAlert(player);
+        this.plugin.brandSpoofService().scheduleProbeCheck(player);
         debug("Received sign response from " + player.getName() + " single oversized sign: " + Arrays.toString(lines));
 
         AnalysisResult result = analyzeResponse(player, session, payload, lines);
@@ -302,7 +304,7 @@ public final class ProbeService {
             RawProbeResponse response = new RawProbeResponse(
                     lines,
                     session.baseline(),
-                    session.token(),
+                    session.mark(),
                     this.plugin.clientPlatformResolver().rawBrand(player),
                     toProbeDefinitions(payload.definitions()),
                     this.config.opsecDetector(),
@@ -383,9 +385,14 @@ public final class ProbeService {
         PacketEvents.getAPI().getPlayerManager().sendPacket(player, new WrapperPlayServerBlockEntityData(position, BlockEntityTypes.SIGN, signNbt(position, payload, session)));
         PacketEvents.getAPI().getPlayerManager().sendPacket(player, new WrapperPlayServerOpenSignEditor(position, true));
         PacketEvents.getAPI().getPlayerManager().sendPacket(player, new WrapperPlayServerPing(pingId));
-        debug("Closing fake packet-only sign immediately for " + player.getName());
-        restoreProbeBlock(player, position);
-        player.getScheduler().runDelayed(this.plugin, task -> onSignAttemptTimeout(player, payload, positionKey, position), null, this.config.signResponseTimeoutTicks());
+        long closeDelay = Math.max(0L, this.config.closeDelayTicks());
+        debug("Scheduling fake sign cleanup in " + closeDelay + " ticks for " + player.getName());
+        if (closeDelay == 0L) {
+            this.plugin.platformScheduler().runPlayer(player, new RestoreProbeBlock(this, player, position));
+        } else {
+            this.plugin.platformScheduler().runPlayerLater(player, closeDelay, new RestoreProbeBlock(this, player, position));
+        }
+        this.plugin.platformScheduler().runPlayerLater(player, this.config.signResponseTimeoutTicks(), new SignAttemptTimeout(this, player, payload, positionKey, position));
     }
 
     private void onSignAttemptTimeout(Player player, ProbePayload payload, String positionKey, Vector3i position) {
@@ -407,13 +414,7 @@ public final class ProbeService {
             return;
         }
         debug("No sign response for " + player.getName() + ". Retrying single oversized sign attempt " + (session.signAttempts() + 1) + "/" + this.config.signMaxAttempts());
-        player.getScheduler().runDelayed(this.plugin, task -> {
-            CheckSession current = this.sessions.get(player.getUniqueId());
-            if (current == null || current.kicked() || !player.isOnline()) {
-                return;
-            }
-            sendSignProbe(player, current, payload);
-        }, null, this.config.signRetryDelayTicks());
+        this.plugin.platformScheduler().runPlayerLater(player, this.config.signRetryDelayTicks(), new RetrySignProbe(this, player, payload));
     }
 
     private NBTCompound signNbt(Vector3i position, ProbePayload payload, CheckSession session) {
@@ -423,12 +424,12 @@ public final class ProbeService {
         compound.setTag("y", new NBTInt(position.getY()));
         compound.setTag("z", new NBTInt(position.getZ()));
 
-        NBTList<NBTCompound> messages = NBTList.createCompoundList();
+        NBTList<NBTString> messages = NBTList.createStringList();
         for (List<ModKeyDefinition> definitions : partitionDefinitions(payload.definitions())) {
             messages.addTag(signLineComponent(definitions, session));
         }
         while (messages.size() < SIGN_LINE_COUNT) {
-            messages.addTag(plainTextComponent(session.baseline() + " " + session.token()));
+            messages.addTag(plainTextComponent(session.baseline() + " " + session.mark()));
         }
         compound.setTag("front_text", frontText(messages));
         compound.setTag("back_text", frontText(messages));
@@ -436,7 +437,7 @@ public final class ProbeService {
         return compound;
     }
 
-    private NBTCompound frontText(NBTList<NBTCompound> messages) {
+    private NBTCompound frontText(NBTList<NBTString> messages) {
         NBTCompound front = new NBTCompound();
         front.setTag("messages", messages.copy());
         front.setTag("filtered_messages", messages.copy());
@@ -445,35 +446,38 @@ public final class ProbeService {
         return front;
     }
 
-    private NBTCompound plainTextComponent(String text) {
-        NBTCompound component = new NBTCompound();
-        component.setTag("text", new NBTString(text));
-        return component;
+    private NBTString plainTextComponent(String text) {
+        return new NBTString("{\"text\":\"" + escapeJson(text) + "\"}");
     }
 
-    private NBTCompound translatableComponent(String key) {
-        NBTCompound component = new NBTCompound();
-        component.setTag("translate", new NBTString(key));
-        component.setTag("fallback", new NBTString(key));
-        return component;
+    private String translatableComponent(String key) {
+        return "{\"translate\":\"" + escapeJson(key) + "\",\"fallback\":\"" + escapeJson(key) + "\"}";
     }
 
-    private NBTCompound signLineComponent(List<ModKeyDefinition> definitions, CheckSession session) {
-        NBTCompound root = plainTextComponent(session.baseline() + " " + session.token() + " | ");
-        NBTList<NBTCompound> extra = NBTList.createCompoundList();
+    private NBTString signLineComponent(List<ModKeyDefinition> definitions, CheckSession session) {
+        StringBuilder json = new StringBuilder();
+        json.append("{\"text\":\"")
+                .append(escapeJson(session.baseline() + " " + session.mark() + " | "))
+                .append("\",\"extra\":[");
         for (int i = 0; i < definitions.size(); i++) {
             if (i > 0) {
-                extra.addTag(plainTextComponent(" | "));
+                json.append(",{\"text\":\" | \"},");
             }
-            extra.addTag(translatableComponent(definitions.get(i).translationKey()));
+            json.append(translatableComponent(definitions.get(i).translationKey()));
         }
-        root.setTag("extra", extra);
-        return root;
+        json.append("]}");
+        return new NBTString(json.toString());
+    }
+
+    private String escapeJson(String input) {
+        return input
+                .replace("\\", "\\\\")
+                .replace("\"", "\\\"");
     }
 
     private Vector3i probePosition(Player player) {
         int baseX = player.getLocation().getBlockX();
-        int baseY = Math.max(player.getWorld().getMinHeight() + 1, player.getLocation().getBlockY() + 3);
+        int baseY = Math.max(player.getWorld().getMinHeight() + 1, player.getLocation().getBlockY() + 5);
         int baseZ = player.getLocation().getBlockZ();
         return new Vector3i(baseX, baseY, baseZ);
     }
@@ -502,62 +506,39 @@ public final class ProbeService {
     }
 
     private void processPunishableDetection(Player player, CheckSession session) {
-        if (session.kicked()) {
-            return;
-        }
-        int warningKickAmount = this.config.warningKickAmount();
-        if (warningKickAmount < 0) {
-            debug("Punish disabled by warning-kick-amount=-1 for " + player.getName());
-            return;
-        }
-
-        String labels = String.join(", ", session.punishableMods());
-        UUID uuid = player.getUniqueId();
-        String playerName = player.getName();
-        this.punishmentStorage.recordViolation(uuid, labels, decision -> {
-            if (decision.tempBan()) {
-                session.markKicked();
-                this.sessions.remove(uuid);
-                this.initiators.remove(uuid);
-                this.signPacketInterceptor.uninject(player);
-                this.plugin.platformScheduler().runGlobal(() -> {
-                    String command = this.config.punishCommand()
-                            .replace("%player%", playerName)
-                            .replace("%labels%", labels);
-                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
-                });
-                return;
-            }
-            player.getScheduler().run(this.plugin, task -> {
-                if (!player.isOnline()) {
-                    return;
-                }
-                session.markKicked();
-                this.sessions.remove(uuid);
-                this.initiators.remove(uuid);
-                this.signPacketInterceptor.uninject(player);
-                Component reason = LEGACY_SERIALIZER.deserialize(UNAUTHORIZED_MOD_KICK_MESSAGE.replace("%labels%", labels));
-                player.kick(reason, null);
-            }, null);
-        });
+    if (session.kicked()) {
+        return;
     }
+    int warningKickAmount = this.config.warningKickAmount();
+    if (warningKickAmount < 0) {
+        debug("Punish disabled by warning-kick-amount=-1 for " + player.getName());
+        return;
+    }
+
+    String labels = String.join(", ", session.punishableMods());
+    UUID uuid = player.getUniqueId();
+    String playerName = player.getName();
+    this.punishmentStorage.recordViolation(uuid, labels, new PunishmentDecisionHandler(this, player, session, uuid, playerName, labels));
+}
 
     private void kickForClientSpoofer(Player player, CheckSession session) {
         session.markKicked();
+        this.plugin.alertService().sendDetectionWebhook(player, session.detectedMods(), "ClientSpoofer");
         this.sessions.remove(player.getUniqueId());
         this.initiators.remove(player.getUniqueId());
         this.signPacketInterceptor.uninject(player);
-        Component reason = LEGACY_SERIALIZER.deserialize(CLIENT_SPOOFER_KICK_MESSAGE);
-        player.getScheduler().run(this.plugin, task -> player.kick(reason, null), null);
+        Component reason = this.plugin.messages().format(this.plugin.messages().clientSpooferKick());
+        this.plugin.platformScheduler().runPlayer(player, new KickPlayerAction(player, reason));
     }
 
     private void kickForOpsecShield(Player player, CheckSession session) {
         session.markKicked();
+        this.plugin.alertService().sendDetectionWebhook(player, session.detectedMods(), "OpSec");
         this.sessions.remove(player.getUniqueId());
         this.initiators.remove(player.getUniqueId());
         this.signPacketInterceptor.uninject(player);
-        Component reason = LEGACY_SERIALIZER.deserialize(OPSEC_KICK_MESSAGE);
-        player.getScheduler().run(this.plugin, task -> player.kick(reason, null), null);
+        Component reason = this.plugin.messages().format(this.plugin.messages().opsecKick());
+        this.plugin.platformScheduler().runPlayer(player, new KickPlayerAction(player, reason));
     }
 
     private void kickForProtocolDisconnect(Player player, CheckSession session) {
@@ -580,6 +561,131 @@ public final class ProbeService {
         if (this.config.debug()) {
             this.plugin.getLogger().info("[Debug] " + message);
         }
+    }
+
+    private void handlePunishmentDecision(Player player, CheckSession session, UUID uuid, String playerName, String labels, me.maris.marisspoof.storage.PunishmentStorage.PunishmentDecision decision) {
+        if (decision.tempBan()) {
+            session.markKicked();
+            this.sessions.remove(uuid);
+            this.initiators.remove(uuid);
+            this.signPacketInterceptor.uninject(player);
+            this.plugin.platformScheduler().runGlobal(new DispatchPunishCommand(this, playerName, labels));
+            return;
+        }
+        this.plugin.platformScheduler().runPlayer(player, new KickUnauthorizedMod(this, player, session, uuid, labels));
+    }
+
+    private static final class BeginJoinCheck implements Runnable {
+        private final ProbeService owner;
+        private final Player player;
+        private BeginJoinCheck(ProbeService owner, Player player) { this.owner = owner; this.player = player; }
+        @Override public void run() { this.owner.beginCheck(this.player, null, true); }
+    }
+
+    private static final class SendSingleProbe implements Runnable {
+        private final ProbeService owner;
+        private final Player player;
+        private final CheckSession session;
+        private SendSingleProbe(ProbeService owner, Player player, CheckSession session) { this.owner = owner; this.player = player; this.session = session; }
+        @Override public void run() { this.owner.sendSingleProbe(this.player, this.session); }
+    }
+
+    private static final class CompletePendingProbe implements Runnable {
+        private final ProbeService owner;
+        private final Player player;
+        private CompletePendingProbe(ProbeService owner, Player player) { this.owner = owner; this.player = player; }
+        @Override public void run() { this.owner.completeIfPending(this.player); }
+    }
+
+    private static final class SignAttemptTimeout implements Runnable {
+        private final ProbeService owner;
+        private final Player player;
+        private final ProbePayload payload;
+        private final String positionKey;
+        private final Vector3i position;
+        private SignAttemptTimeout(ProbeService owner, Player player, ProbePayload payload, String positionKey, Vector3i position) {
+            this.owner = owner; this.player = player; this.payload = payload; this.positionKey = positionKey; this.position = position;
+        }
+        @Override public void run() { this.owner.onSignAttemptTimeout(this.player, this.payload, this.positionKey, this.position); }
+    }
+
+    private static final class RetrySignProbe implements Runnable {
+        private final ProbeService owner;
+        private final Player player;
+        private final ProbePayload payload;
+        private RetrySignProbe(ProbeService owner, Player player, ProbePayload payload) { this.owner = owner; this.player = player; this.payload = payload; }
+        @Override public void run() {
+            CheckSession current = this.owner.sessions.get(this.player.getUniqueId());
+            if (current == null || current.kicked() || !this.player.isOnline()) {
+                return;
+            }
+            this.owner.sendSignProbe(this.player, current, this.payload);
+        }
+    }
+
+    private static final class RestoreProbeBlock implements Runnable {
+        private final ProbeService owner;
+        private final Player player;
+        private final Vector3i position;
+        private RestoreProbeBlock(ProbeService owner, Player player, Vector3i position) {
+            this.owner = owner; this.player = player; this.position = position;
+        }
+        @Override public void run() { this.owner.restoreProbeBlock(this.player, this.position); }
+    }
+
+    private static final class PunishmentDecisionHandler implements Consumer<me.maris.marisspoof.storage.PunishmentStorage.PunishmentDecision> {
+        private final ProbeService owner;
+        private final Player player;
+        private final CheckSession session;
+        private final UUID uuid;
+        private final String playerName;
+        private final String labels;
+        private PunishmentDecisionHandler(ProbeService owner, Player player, CheckSession session, UUID uuid, String playerName, String labels) {
+            this.owner = owner; this.player = player; this.session = session; this.uuid = uuid; this.playerName = playerName; this.labels = labels;
+        }
+        @Override public void accept(me.maris.marisspoof.storage.PunishmentStorage.PunishmentDecision decision) {
+            this.owner.handlePunishmentDecision(this.player, this.session, this.uuid, this.playerName, this.labels, decision);
+        }
+    }
+
+    private static final class DispatchPunishCommand implements Runnable {
+        private final ProbeService owner;
+        private final String playerName;
+        private final String labels;
+        private DispatchPunishCommand(ProbeService owner, String playerName, String labels) { this.owner = owner; this.playerName = playerName; this.labels = labels; }
+        @Override public void run() {
+            String command = this.owner.config.punishCommand().replace("%player%", this.playerName).replace("%labels%", this.labels);
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
+        }
+    }
+
+    private static final class KickUnauthorizedMod implements Runnable {
+        private final ProbeService owner;
+        private final Player player;
+        private final CheckSession session;
+        private final UUID uuid;
+        private final String labels;
+        private KickUnauthorizedMod(ProbeService owner, Player player, CheckSession session, UUID uuid, String labels) {
+            this.owner = owner; this.player = player; this.session = session; this.uuid = uuid; this.labels = labels;
+        }
+        @Override public void run() {
+            if (!this.player.isOnline()) {
+                return;
+            }
+            this.session.markKicked();
+            this.owner.sessions.remove(this.uuid);
+            this.owner.initiators.remove(this.uuid);
+            this.owner.signPacketInterceptor.uninject(this.player);
+            Component reason = this.owner.plugin.messages().format(this.owner.plugin.messages().unauthorizedModKick(), "%labels%", this.labels);
+            this.player.kick(reason, null);
+        }
+    }
+
+    private static final class KickPlayerAction implements Runnable {
+        private final Player player;
+        private final Component reason;
+        private KickPlayerAction(Player player, Component reason) { this.player = player; this.reason = reason; }
+        @Override public void run() { this.player.kick(this.reason, null); }
     }
 }
 

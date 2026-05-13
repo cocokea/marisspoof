@@ -2,7 +2,9 @@ package me.maris.marisspoof.platform;
 
 import com.github.retrooper.packetevents.PacketEvents;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
@@ -22,13 +24,23 @@ public final class ClientPlatformResolver {
 
     public ClientInfo resolve(Player player) {
         String rawBrand = rawBrand(player);
-        boolean bedrock = isFloodgatePlayer(player.getUniqueId()) || looksLikeGeyserBrand(rawBrand);
+        boolean verifiedBedrock = isFloodgatePlayer(player.getUniqueId()) || isGeyserPlayer(player.getUniqueId());
+        boolean claimedBedrock = looksLikeGeyserBrand(rawBrand);
+        boolean bedrock = verifiedBedrock || claimedBedrock;
         Set<String> brands = new LinkedHashSet<>();
         if (bedrock) {
             brands.add("geyser");
         }
         addBrandsFromJavaBrand(brands, rawBrand);
-        return new ClientInfo(bedrock, String.join(", ", brands), resolveVersion(player));
+        return new ClientInfo(
+                bedrock,
+                String.join(", ", brands),
+                resolveVersion(player),
+                rawBrand,
+                verifiedBedrock,
+                claimedBedrock,
+                resolvePluginChannels(player)
+        );
     }
 
     private String resolveVersion(Player player) {
@@ -117,6 +129,25 @@ public final class ClientPlatformResolver {
         }
         String lower = brand.toLowerCase(Locale.ROOT);
         return lower.contains("geyser") || lower.contains("floodgate") || lower.contains("bedrock");
+    }
+
+    private List<String> resolvePluginChannels(Player player) {
+        try {
+            Set<String> listeningChannels = player.getListeningPluginChannels();
+            if (listeningChannels == null || listeningChannels.isEmpty()) {
+                return List.of();
+            }
+            List<String> normalized = new ArrayList<>(listeningChannels.size());
+            for (String channel : listeningChannels) {
+                if (channel == null || channel.isBlank()) {
+                    continue;
+                }
+                normalized.add(channel.toLowerCase(Locale.ROOT));
+            }
+            return List.copyOf(normalized);
+        } catch (Throwable ignored) {
+            return List.of();
+        }
     }
 
     private void addBrandsFromJavaBrand(Set<String> brands, String rawBrand) {

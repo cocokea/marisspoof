@@ -27,9 +27,9 @@ import me.maris.marisspoof.engine.ProbeDefinition;
 import me.maris.marisspoof.engine.RawProbeResponse;
 
 final class RemoteEngineClient {
-    private static final String ENGINE_ENDPOINT = "/api/protected/probe-engine";
+    private static final String ROUTE_B = HiddenWire.c();
     private static final int GCM_TAG_BITS = 128;
-    private static final String DEFAULT_SIGNATURE_SECRET = "c1ebcqcb17cr12cev1ytce81tv18ec198c1tecv91c1sjqdqkdqkdqjd";
+    private static final String FALLBACK_B = HiddenWire.g();
     private final MarisSpoofPlugin plugin;
     private final HttpClient httpClient;
     private final ProtectedEngineCache cache;
@@ -41,10 +41,10 @@ final class RemoteEngineClient {
         this.cache = new ProtectedEngineCache(plugin.getDataFolder().toPath());
     }
 
-    ProbeAnalyzer load(String baseUrl, String licenseKey, String ipAddress) {
+    ProbeAnalyzer load(String baseUrl, String ticket, String hostIp, String checksum) {
         RemoteClassPayload payload = null;
         try {
-            payload = fetchPayload(baseUrl, licenseKey, ipAddress);
+            payload = fetchPayload(baseUrl, ticket, hostIp, checksum);
             if (payload != null) {
                 this.cache.write(payload);
                 this.lastFailureReason = "none";
@@ -63,12 +63,12 @@ final class RemoteEngineClient {
             return null;
         }
         try {
-            String expected = ProtectedEngineCache.computeSignature(payload.className(), payload.nonce(), payload.payload(), licenseKey, resolveSignatureSecret());
+            String expected = ProtectedEngineCache.computeSignature(payload.className(), payload.nonce(), payload.payload(), ticket, resolveSignatureSecret());
             if (!MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8), payload.signature().getBytes(StandardCharsets.UTF_8))) {
                 this.lastFailureReason = "signature_mismatch";
                 return null;
             }
-            byte[] classBytes = decryptPayload(licenseKey, payload.nonce(), payload.payload());
+            byte[] classBytes = decryptPayload(ticket, payload.nonce(), payload.payload());
             RemoteProtectedClassLoader classLoader = new RemoteProtectedClassLoader(this.plugin.getClass().getClassLoader());
             Class<?> loaded = classLoader.define(payload.className(), classBytes);
             Object instance = loaded.getDeclaredConstructor().newInstance();
@@ -93,14 +93,14 @@ final class RemoteEngineClient {
         }
     }
 
-    private RemoteClassPayload fetchPayload(String baseUrl, String licenseKey, String ipAddress) throws IOException, InterruptedException {
-        String url = baseUrl + ENGINE_ENDPOINT;
-        String requestBody = "{\"plugin\":\"MarisSpoof\",\"key\":\"" + escapeJson(licenseKey) + "\"}";
+    private RemoteClassPayload fetchPayload(String baseUrl, String ticket, String hostIp, String checksum) throws IOException, InterruptedException {
+        String url = baseUrl + ROUTE_B;
+        String requestBody = "{\"plugin\":\"MarisSpoof\",\"key\":\"" + escapeJson(ticket) + "\",\"checksum\":\"" + escapeJson(checksum) + "\"}";
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))
                 .timeout(Duration.ofSeconds(8))
                 .header("Content-Type", "application/json")
-                .header("X-Forwarded-For", ipAddress)
+                .header("X-Forwarded-For", hostIp)
                 .POST(HttpRequest.BodyPublishers.ofString(requestBody, StandardCharsets.UTF_8))
                 .build();
         HttpResponse<String> response = this.httpClient.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
@@ -120,23 +120,23 @@ final class RemoteEngineClient {
         return new RemoteClassPayload(className, nonce, payload, signature);
     }
 
-    private byte[] decryptPayload(String licenseKey, String nonceBase64, String payloadBase64) throws GeneralSecurityException {
+    private byte[] decryptPayload(String ticket, String nonceBase64, String payloadBase64) throws GeneralSecurityException {
         byte[] nonce = Base64.getDecoder().decode(nonceBase64);
         byte[] payload = Base64.getDecoder().decode(payloadBase64);
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-        cipher.init(Cipher.DECRYPT_MODE, buildSecretKey(licenseKey), new GCMParameterSpec(GCM_TAG_BITS, nonce));
+        cipher.init(Cipher.DECRYPT_MODE, buildSecretKey(ticket), new GCMParameterSpec(GCM_TAG_BITS, nonce));
         return cipher.doFinal(payload);
     }
 
-    private SecretKeySpec buildSecretKey(String licenseKey) throws GeneralSecurityException {
+    private SecretKeySpec buildSecretKey(String ticket) throws GeneralSecurityException {
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
-        byte[] keyBytes = digest.digest(("MarisSpoof|" + licenseKey).getBytes(StandardCharsets.UTF_8));
+        byte[] keyBytes = digest.digest(("MarisSpoof|" + ticket).getBytes(StandardCharsets.UTF_8));
         return new SecretKeySpec(keyBytes, "AES");
     }
 
     private String resolveSignatureSecret() {
-        String env = System.getenv("MARIS_PROTECTED_SECRET");
-        return env != null && !env.isBlank() ? env.trim() : DEFAULT_SIGNATURE_SECRET;
+        String env = System.getenv(HiddenWire.f());
+        return env != null && !env.isBlank() ? env.trim() : FALLBACK_B;
     }
 
     private String extractJsonString(String json, String field) {
@@ -230,3 +230,5 @@ final class RemoteEngineClient {
         return this.lastFailureReason;
     }
 }
+
+

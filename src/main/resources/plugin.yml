@@ -34,3 +34,5 @@ permissions:
     default: op
   marisspoof.alerts:
     default: op
+  marisspoof.bypass:
+    default: false

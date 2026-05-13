@@ -11,7 +11,7 @@ public final class CheckSession {
     private final UUID targetId;
     private final boolean alertMode;
     private final String baseline;
-    private final String token;
+    private final String mark;
     private final ProbePayload payload;
     private final Set<String> detectedMods = new LinkedHashSet<>();
     private final Set<String> punishableMods = new LinkedHashSet<>();
@@ -24,11 +24,11 @@ public final class CheckSession {
     private boolean finished;
     private boolean kicked;
 
-    public CheckSession(UUID targetId, boolean alertMode, String baseline, String token, ProbePayload payload) {
+    public CheckSession(UUID targetId, boolean alertMode, String baseline, String mark, ProbePayload payload) {
         this.targetId = targetId;
         this.alertMode = alertMode;
         this.baseline = baseline;
-        this.token = token;
+        this.mark = mark;
         this.payload = payload;
     }
 
@@ -44,8 +44,8 @@ public final class CheckSession {
         return this.baseline;
     }
 
-    public String token() {
-        return this.token;
+    public String mark() {
+        return this.mark;
     }
 
     public ProbePayload payload() {

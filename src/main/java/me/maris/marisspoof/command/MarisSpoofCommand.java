@@ -3,7 +3,6 @@ package me.maris.marisspoof.command;
 import java.util.List;
 import java.util.Locale;
 import me.maris.marisspoof.MarisSpoofPlugin;
-import me.maris.marisspoof.probe.ProbeService;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -13,11 +12,9 @@ import org.bukkit.entity.Player;
 
 public final class MarisSpoofCommand implements CommandExecutor, TabCompleter {
     private final MarisSpoofPlugin plugin;
-    private final ProbeService probeService;
 
-    public MarisSpoofCommand(MarisSpoofPlugin plugin, ProbeService probeService) {
+    public MarisSpoofCommand(MarisSpoofPlugin plugin) {
         this.plugin = plugin;
-        this.probeService = probeService;
     }
 
     @Override
@@ -77,6 +74,9 @@ public final class MarisSpoofCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(this.plugin.messages().format(this.plugin.messages().playerNotFound()));
             return true;
         }
+        if (target.hasPermission("marisspoof.bypass")) {
+            return true;
+        }
         String key = String.join(" ", java.util.Arrays.copyOfRange(args, 2, args.length)).trim();
         if (key.isBlank()) {
             return false;
@@ -86,7 +86,7 @@ public final class MarisSpoofCommand implements CommandExecutor, TabCompleter {
         } else {
             sender.sendMessage(this.plugin.messages().format(this.plugin.messages().translateSent(), "%player%", target.getName()));
         }
-        this.probeService.checkKey(sender, target, key);
+        this.plugin.probeService().checkKey(sender, target, key);
         return true;
     }
 
@@ -103,7 +103,10 @@ public final class MarisSpoofCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(this.plugin.messages().format(this.plugin.messages().playerNotFound()));
             return true;
         }
-        this.probeService.check(sender, target);
+        if (target.hasPermission("marisspoof.bypass")) {
+            return true;
+        }
+        this.plugin.probeService().check(sender, target);
         return true;
     }
 
