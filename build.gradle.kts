@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "me.maris"
-version = "1.1"
+version = "1.2"
 
 val marisTarget = providers.gradleProperty("marisTarget").orElse("paper-1_21").get()
 val normalizedTarget = marisTarget.replace('.', '_')
